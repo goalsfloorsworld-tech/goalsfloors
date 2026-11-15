@@ -244,7 +244,7 @@ export default async function SingleBlogPage({
   };
 
   return (
-    <main className="min-h-screen bg-white dark:bg-slate-950 pb-24 selection:bg-amber-100 dark:selection:bg-amber-900/40">
+    <main className="min-h-screen bg-white dark:bg-slate-950 pb-24 selection:bg-amber-100 dark:selection:bg-amber-900/40 w-full overflow-x-hidden">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
@@ -323,11 +323,11 @@ export default async function SingleBlogPage({
       </div>
 
       {/* Article Content with Desktop Side Skyscraper Ads */}
-      <div className="mt-12 md:mt-20">
+      <div className="mt-8 sm:mt-12 md:mt-20 w-full min-w-0">
         <BlogSideAds config={sideAdsConfig}>
-          <article className="max-w-3xl mx-auto">
+          <article className="w-full max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 min-w-0">
             <div
-              className="wp-content prose prose-lg md:prose-xl prose-stone dark:prose-invert max-w-none
+              className="wp-content prose prose-base sm:prose-lg md:prose-xl prose-stone dark:prose-invert max-w-none break-words
                          prose-headings:font-bold prose-headings:tracking-tight prose-a:text-amber-600 hover:prose-a:text-amber-700
                          prose-h2:text-black dark:prose-h2:text-white prose-h2:text-xl md:prose-h2:text-2xl prose-h2:font-bold prose-h2:tracking-tight
                          [&_h2_strong]:text-inherit

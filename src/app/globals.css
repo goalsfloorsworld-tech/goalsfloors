@@ -399,15 +399,29 @@ body.fullscreen-viewer-open .goals-ai-widget-container {
 .wp-block-separator.is-style-dots { border: none; }
 
 /* ── TABLE BLOCK ────────────────────────────────────── */
-.wp-block-table {
+.wp-block-table,
+.wp-content table {
   width: 100%;
+  max-width: 100%;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   margin-block: 1.5rem;
+  display: block;
 }
 .wp-block-table table {
   width: 100%;
   border-collapse: collapse;
   font-size: 0.95rem;
+}
+.wp-content table {
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  min-width: 100%;
+}
+.wp-content img,
+.wp-content figure {
+  max-width: 100% !important;
+  height: auto;
 }
 .wp-block-table td,
 .wp-block-table th {

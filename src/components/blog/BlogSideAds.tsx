@@ -306,7 +306,7 @@ export default function BlogSideAds({ config, children }: BlogSideAdsProps) {
       )}
 
       {/* ─── CENTER ARTICLE CONTENT ─── */}
-      <div className="w-full">{children}</div>
+      <div className="w-full min-w-0">{children}</div>
     </>
   );
 }
