@@ -59,8 +59,8 @@ const SEO_HUB_CONTENT: Record<string, { title: string; description: string }> = 
     description: "Enjoy a green outdoor space throughout the year with premium artificial grass for balconies, terrace gardens, landscaping, play areas, and commercial projects. Designed for realistic appearance, fast drainage, and low-maintenance performance."
   },
   "laminate-flooring": {
-    title: "AC4 Wooden Laminate Flooring",
-    description: "Transform interiors with AC4 wooden laminate flooring that delivers the appearance of natural wood along with excellent scratch resistance and everyday durability. Suitable for living rooms, bedrooms, offices, retail spaces, and modern residential interiors."
+    title: "Wooden Flooring in Gurgaon (AC-4 Wooden Laminate)",
+    description: "Upgrade homes and corporate spaces with premium wooden flooring in Gurgaon. Our AC-4 grade wooden laminate floors deliver authentic real-wood textures, heavy-duty scratch resistance, and 24-hr click-lock installation across Delhi NCR."
   },
   "wpc-timber-tubes": {
     title: "WPC Timber Tubes for Partitions & Ceilings",
