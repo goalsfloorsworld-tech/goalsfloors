@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState, useEffect, useRef, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Zap, ChevronRight, ShieldCheck, Layers, Clock, Award, ArrowRight } from "lucide-react";
+import { Zap, ChevronRight, ShieldCheck, Layers, Users, Award, ArrowRight } from "lucide-react";
 import { gsap } from "gsap";
 
 const GLOW_COLOR = '183, 92, 0'; // #B75C00
@@ -513,7 +513,7 @@ export default function HeroSection() {
       <MobileHoneycomb images={desktopHeroImages} />
 
       {/* Content Layer */}
-      <div className="relative z-20 w-full px-4 sm:px-8 md:px-12 lg:px-14 xl:px-16 2xl:px-20 mx-auto pt-[355px] sm:pt-[330px] md:pt-[500px] lg:pt-4 pb-4 md:pb-24 lg:pb-[176px] flex flex-col lg:flex-row items-center justify-between gap-4 lg:gap-8 h-full">
+      <div className="relative z-20 w-full px-4 sm:px-8 md:px-12 lg:px-14 xl:px-16 2xl:px-20 mx-auto pt-[355px] sm:pt-[330px] md:pt-[500px] lg:pt-4 pb-[32px] sm:pb-[40px] md:pb-[48px] lg:pb-[56px] xl:pb-[64px] flex flex-col lg:flex-row items-center justify-between gap-4 lg:gap-8 h-full">
 
         {/* MOBILE HEADING (Hidden on Desktop) */}
         <motion.div
@@ -588,7 +588,7 @@ export default function HeroSection() {
             {[
               { icon: ShieldCheck, title: "90%", subtitle: "WARRANTY BACKED" },
               { icon: Layers, title: "400+", subtitle: "DEALERS PAN INDIA" },
-              { icon: Clock, title: "2-HOUR", subtitle: "EXPRESS DELIVERY" },
+              { icon: Users, title: "2500+", subtitle: "HAPPY CUSTOMERS" },
               { icon: Award, title: "FREE", subtitle: "CONSULTATION" },
             ].map((feat, i) => (
               <div key={i} className="flex flex-col items-center text-center flex-1 px-1 sm:px-2">
