@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { Resend } from 'resend';
 import { DealerInquiryEmail } from '@/emails/DealerInquiryEmail';
+import { generateLeadId, notifyWhatsAppBot } from '@/lib/whatsappWebhook';
 
 export async function POST(req: Request) {
   try {
@@ -29,6 +30,7 @@ export async function POST(req: Request) {
       );
     }
 
+    const leadId = typeof body.leadId === 'string' && body.leadId.trim() ? body.leadId.trim() : generateLeadId();
     const finalMessage = message || "No additional message provided.";
     const finalZip = zip || "000000";
     const finalDob = dob || "N/A";
@@ -71,6 +73,7 @@ export async function POST(req: Request) {
             'Content-Type': 'application/json',
           },
           body: JSON.stringify({
+            leadId,
             name,
             email,
             phone,
@@ -143,11 +146,27 @@ export async function POST(req: Request) {
       }
     }
 
+    // --- 3. Notify WhatsApp Bot ---
+    const whatsappStatus = await notifyWhatsAppBot({
+      leadId,
+      source: 'Dealer_Application',
+      name,
+      phone,
+      email,
+      company,
+      city,
+      state,
+      interest: `Dealer Application (${finalBusinessType}, ${finalTurnover})`,
+      message: finalMessage,
+    });
+
     return NextResponse.json({
       success: true,
+      leadId,
       message: 'Dealer application received successfully.',
       sheetSynced: sheetSuccess,
-      emailSent: emailSuccess
+      emailSent: emailSuccess,
+      whatsappStatus
     });
   } catch (error) {
     console.error("Dealer Inquiry API Route Error:", error);

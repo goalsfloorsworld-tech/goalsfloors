@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { supabaseAdmin } from '@/lib/supabase';
 import { Resend } from 'resend';
+import { generateLeadId, notifyWhatsAppBot } from '@/lib/whatsappWebhook';
 
 export async function POST(req: Request) {
   try {
@@ -15,6 +16,8 @@ export async function POST(req: Request) {
     if (!/^\d{10}$/.test(phone)) {
       return NextResponse.json({ error: 'Phone must be 10 digits' }, { status: 400 });
     }
+
+    const leadId = typeof body.leadId === 'string' && body.leadId.trim() ? body.leadId.trim() : generateLeadId();
 
     // Fetch Dealer
     const { data: dealer, error: dealerError } = await supabaseAdmin
@@ -51,6 +54,7 @@ export async function POST(req: Request) {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
+            leadId,
             name: name,
             phone: phone,
             message: message || '',
@@ -91,7 +95,19 @@ export async function POST(req: Request) {
       }
     }
 
-    return NextResponse.json({ success: true });
+    // Notify WhatsApp Bot
+    const whatsappStatus = await notifyWhatsAppBot({
+      leadId,
+      source: `Dealer_Page (${dealer.slug})`,
+      name,
+      phone,
+      city: dealer.city || undefined,
+      dealerName: dealer.business_name,
+      interest: 'Dealer Lead',
+      message: message || undefined,
+    });
+
+    return NextResponse.json({ success: true, leadId, whatsappStatus });
 
   } catch (error) {
     console.error('Error processing lead:', error);

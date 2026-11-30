@@ -1,12 +1,15 @@
 import { NextResponse } from 'next/server';
 import { Resend } from 'resend';
 import { ContactEmail } from '@/emails/ContactEmail';
+import { generateLeadId, notifyWhatsAppBot } from '@/lib/whatsappWebhook';
 
 export async function POST(req: Request) {
   const resend = new Resend(process.env.RESEND_API_KEY);
   try {
     const body = await req.json();
     const { name, email, phone, company, address, interest, message, source, discountStatus } = body;
+    const leadId = typeof body.leadId === 'string' && body.leadId.trim() ? body.leadId.trim() : generateLeadId();
+    const resolvedSource = source || 'Website';
 
     // Check if API key exists
     if (!process.env.RESEND_API_KEY) {
@@ -41,6 +44,7 @@ export async function POST(req: Request) {
     // Send data to Google Apps Script Web App
     if (process.env.GOOGLE_SCRIPT_URL) {
       const sheetPayload = JSON.stringify({
+        leadId,
         name,
         email,
         phone,
@@ -48,7 +52,7 @@ export async function POST(req: Request) {
         address,
         interest,
         message,
-        source,
+        source: resolvedSource,
         discountStatus
       });
 
@@ -94,7 +98,21 @@ export async function POST(req: Request) {
       }
     }
 
-    return NextResponse.json({ success: true, data });
+    // WhatsApp Bot Notification
+    const whatsappStatus = await notifyWhatsAppBot({
+      leadId,
+      source: resolvedSource,
+      name,
+      phone,
+      email,
+      company,
+      address,
+      interest,
+      discountStatus,
+      message,
+    });
+
+    return NextResponse.json({ success: true, leadId, whatsappStatus, data });
   } catch (error) {
     const errorMessage = error instanceof Error ? error.message : "Internal Server Error";
     console.error('API Route Error:', errorMessage);
