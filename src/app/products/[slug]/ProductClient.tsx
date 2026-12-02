@@ -547,8 +547,8 @@ const VariantCard = memo(({
         </table>
 
         <div className="mb-6 mt-auto">
-          <div className="text-2xl font-black text-gray-900 dark:text-white flex items-center gap-1">
-            {variant.price}
+          <div className="text-xl sm:text-2xl font-black text-gray-900 dark:text-white flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5">
+            <span>{variant.price}</span>
             {variant.unit && <span className="text-xs font-normal text-gray-500 lowercase">{variant.unit.toLowerCase().startsWith('per') ? variant.unit : `per ${variant.unit}`}</span>}
           </div>
           {(variant.mrp || variant.discount) && (
