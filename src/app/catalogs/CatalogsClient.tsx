@@ -77,7 +77,8 @@ export default function CatalogsClient({ initialCatalogs }: CatalogsClientProps)
     <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6 lg:gap-8">
       {dataList.map((catalog: any, index: number) => {
         const cleanSlug = (catalog.slug || "").replace(/\.pdf$/i, "");
-        const downloadUrl = getCatalogDownloadUrl(catalog.url);
+        const downloadUrl = cleanSlug ? `/catalogs/${cleanSlug}.pdf?action=download` : getCatalogDownloadUrl(catalog.url);
+        const isNewCatalog = cleanSlug === "contour-panels";
         const description = catalog.meta_description || catalog.metaDescription || "";
         const catalogKey = String(catalog.id || catalog.slug || index);
         const isDownloading = downloadingId === catalogKey;
@@ -89,6 +90,15 @@ export default function CatalogsClient({ initialCatalogs }: CatalogsClientProps)
           >
             {/* Image Section */}
             <div className="relative h-32 sm:h-56 w-full overflow-hidden bg-white dark:bg-slate-900">
+              {isNewCatalog && (
+                <span className="absolute top-2.5 right-3 z-20 inline-flex items-center px-2 py-1 text-[10px] font-black uppercase tracking-wider bg-red-600 text-white rounded-md shadow-lg leading-none">
+                  NEW
+                  <svg viewBox="0 0 12 12" className="w-3 h-3 text-red-500 absolute -top-2 -right-2.5 pointer-events-none" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
+                    <line x1="2" y1="7" x2="5" y2="2" />
+                    <line x1="5" y1="8.5" x2="9.5" y2="5" />
+                  </svg>
+                </span>
+              )}
               <Link href={`/catalogs/${cleanSlug}`} className="block w-full h-full">
                 {catalog.image ? (
                   <Image

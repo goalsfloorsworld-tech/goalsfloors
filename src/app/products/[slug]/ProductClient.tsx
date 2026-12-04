@@ -17,7 +17,7 @@ import {
   ChevronRight, ShieldCheck, Droplets, Sun,
   Wrench, ArrowRight, CheckCircle2, Lock, Ruler, BarChart3,
   Plus, Minus, Palette, Hammer, Sparkles, Check,
-  Layers, Weight, Flame, Box, Maximize, Zap, Package, X, ChevronLeft
+  Layers, Weight, Flame, Box, Maximize, Zap, Package, X, ChevronLeft, Download
 } from "lucide-react";
 import FeatureAccordion from "@/components/products/FeatureAccordion";
 import QuickFeaturesBar from "@/components/products/QuickFeaturesBar";
@@ -559,12 +559,26 @@ const VariantCard = memo(({
           )}
         </div>
 
-        <button
-          onClick={() => onVariantClick(variant)}
-          className="w-full bg-gray-900 hover:bg-black dark:bg-amber-600 dark:hover:bg-amber-500 text-white font-semibold text-sm uppercase tracking-widest py-4 rounded-sm transition-colors mt-auto"
-        >
-          View Full Specs
-        </button>
+        <div className="mt-auto flex flex-col gap-2">
+          <button
+            onClick={() => onVariantClick(variant)}
+            className="w-full bg-gray-900 hover:bg-black dark:bg-amber-600 dark:hover:bg-amber-500 text-white font-semibold text-sm uppercase tracking-widest py-4 rounded-sm transition-colors"
+          >
+            View Full Specs
+          </button>
+          {variant.download?.url && (
+            <a
+              href={variant.download.url}
+              download
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full border border-gray-900 dark:border-amber-500/60 text-gray-900 dark:text-amber-400 hover:bg-gray-900 hover:text-white dark:hover:bg-amber-600 dark:hover:text-white font-semibold text-xs sm:text-sm uppercase tracking-widest py-3 rounded-sm transition-colors flex items-center justify-center gap-2"
+            >
+              <Download className="w-4 h-4" />
+              {variant.download.name || "Download Catalog"}
+            </a>
+          )}
+        </div>
       </div>
     </div>
   );
