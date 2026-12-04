@@ -1,13 +1,12 @@
 import React from "react";
 import { Metadata } from "next";
-import { notFound, permanentRedirect } from "next/navigation";
+import { notFound } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 import { createClient } from "@supabase/supabase-js";
 import { ChevronRight, FileText, MessageCircle } from "lucide-react";
 import CatalogViewerClient from "./CatalogViewerClient";
 import CatalogDownloadButton from "./CatalogDownloadButton";
-import { getCatalogDownloadUrl } from '@/lib/catalogs/helpers';
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -95,20 +94,16 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 export default async function CatalogSlugPage({ params }: PageProps) {
   const { slug } = await params;
 
-  // If a legacy request arrives with .pdf extension, permanently redirect to clean SEO canonical URL
-  if (slug.toLowerCase().endsWith(".pdf")) {
-    const clean = slug.replace(/\.pdf$/i, "");
-    permanentRedirect(`/catalogs/${clean}`);
-  }
-
   const { catalog, related, cleanSlug } = await getCatalogData(slug);
 
   if (!catalog) {
     notFound();
   }
 
-  const downloadUrl = getCatalogDownloadUrl(catalog.url);
+  const directPdfPath = `/catalogs/${cleanSlug}.pdf`;
+  const downloadUrl = `/catalogs/${cleanSlug}.pdf?action=download`;
   const canonicalUrl = `https://goalsfloors.com/catalogs/${cleanSlug}`;
+  const directPdfUrl = `https://goalsfloors.com${directPdfPath}`;
 
   // Structured Data (Schema.org)
   const jsonLd = {
@@ -143,6 +138,7 @@ export default async function CatalogSlugPage({ params }: PageProps) {
         "headline": catalog.name,
         "description": catalog.meta_description,
         "url": canonicalUrl,
+        "contentUrl": directPdfUrl,
         "encodingFormat": "application/pdf",
         "thumbnailUrl": catalog.image,
         "publisher": {
@@ -206,7 +202,7 @@ export default async function CatalogSlugPage({ params }: PageProps) {
               id: catalog.id,
               name: catalog.name,
               slug: cleanSlug,
-              url: catalog.url,
+              url: directPdfPath,
               image: catalog.image
             }}
             downloadUrl={downloadUrl}

@@ -73,6 +73,16 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  async rewrites() {
+    return {
+      beforeFiles: [
+        {
+          source: '/catalogs/:slug.pdf',
+          destination: '/catalogs/pdf/:slug',
+        },
+      ],
+    };
+  },
   async redirects() {
     return [
       {

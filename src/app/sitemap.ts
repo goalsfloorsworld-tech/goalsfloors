@@ -324,15 +324,24 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       .select('slug, image, created_at');
 
     if (catalogs) {
-      catalogRoutes = catalogs.map((catalog: any) => {
+      catalogRoutes = catalogs.flatMap((catalog: any) => {
         const cleanSlug = (catalog.slug || "").replace(/\.pdf$/i, "");
-        return {
-          url: `${baseUrl}/catalogs/${cleanSlug}`,
-          lastModified: new Date(catalog.created_at).toISOString(),
-          changeFrequency: 'weekly' as const,
-          priority: 0.8,
-          images: catalog.image ? processImageUrls(baseUrl, [catalog.image]) : undefined,
-        };
+        const lastModified = new Date(catalog.created_at).toISOString();
+        return [
+          {
+            url: `${baseUrl}/catalogs/${cleanSlug}`,
+            lastModified,
+            changeFrequency: 'weekly' as const,
+            priority: 0.8,
+            images: catalog.image ? processImageUrls(baseUrl, [catalog.image]) : undefined,
+          },
+          {
+            url: `${baseUrl}/catalogs/${cleanSlug}.pdf`,
+            lastModified,
+            changeFrequency: 'weekly' as const,
+            priority: 0.8,
+          },
+        ];
       });
     }
   } catch (error) {
