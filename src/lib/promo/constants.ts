@@ -1,6 +1,7 @@
 export const VALID_PRODUCT_SLUGS = [
   "artificial-grass",
   "cobra-pu-stone",
+  "contour-panels",
   "herringbone-laminate-flooring",
   "hybrid-laminate-flooring",
   "laminate-flooring",
@@ -37,6 +38,7 @@ export const AVAILABLE_PAGE_LINKS: PageLinkOption[] = [
   // All 13 Product Pages
   { label: "Artificial Grass (/products/artificial-grass)", value: "/products/artificial-grass", group: "Product Pages" },
   { label: "Cobra PU Stone (/products/cobra-pu-stone)", value: "/products/cobra-pu-stone", group: "Product Pages" },
+  { label: "Contour Wall Panels (/products/contour-panels)", value: "/products/contour-panels", group: "Product Pages" },
   { label: "Herringbone Laminate Flooring (/products/herringbone-laminate-flooring)", value: "/products/herringbone-laminate-flooring", group: "Product Pages" },
   { label: "Hybrid Laminate Flooring (/products/hybrid-laminate-flooring)", value: "/products/hybrid-laminate-flooring", group: "Product Pages" },
   { label: "Laminate Flooring (/products/laminate-flooring)", value: "/products/laminate-flooring", group: "Product Pages" },

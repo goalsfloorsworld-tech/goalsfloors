@@ -52,7 +52,7 @@ export default function GoalsAIWidget() {
 
   // Dynamic Hooks based on Route
   const getContextualHooks = () => {
-    if (pathname.includes("/products/wall-panels") || pathname.includes("/products/upfit") || pathname.includes("/products/tokyo") || pathname.includes("/products/cobra")) {
+    if (pathname.includes("/products/wall-panels") || pathname.includes("/products/contour") || pathname.includes("/products/upfit") || pathname.includes("/products/tokyo") || pathname.includes("/products/cobra")) {
       return [
         "Confused about panel types? 🏢",
         "Ask me about Fluted Panel prices! 💰",
@@ -318,6 +318,7 @@ export default function GoalsAIWidget() {
       else if (userText.includes("deck") || userText.includes("outdoor floor")) matchedRoute = "/products/wpc-decking";
       else if (userText.includes("grass") || userText.includes("turf") || userText.includes("lawn")) matchedRoute = "/products/artificial-grass";
       else if (userText.includes("louver") || userText.includes("exterior panel") || userText.includes("elevation")) matchedRoute = "/products/wpc-exterior-louvers";
+      else if (userText.includes("contour") || userText.includes("cpc") || userText.includes("curved")) matchedRoute = "/products/contour-panels";
       else if (userText.includes("panel") || userText.includes("charcoal") || userText.includes("fluted") || userText.includes("pvc") || userText.includes("upfit") || userText.includes("moulding") || userText.includes("wall")) matchedRoute = "/products/wall-panels"; 
 
       let pool: string[] = [];

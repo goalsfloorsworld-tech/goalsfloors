@@ -731,60 +731,6 @@
       "availability": "in_stock",
       "condition": "new",
       "brand": "Goals Floors"
-    },
-    {
-      "name": "Goals Contour Curved Panels",
-      "price": "₹600 / ₹1,200 / ₹1,800",
-      "unit": "per PC (CS / CM / CL)",
-      "gmc_title": "Goals Contour Curved CPC Wall Panels 25mm Architectural Cladding",
-      "gmc_description": "Discover Goals Contour Curved Panels—next-generation 25mm thick CPC (Calcium Polymer Composite) wall and ceiling surfaces in 2900mm length. Available in 3 interlocking widths (CL 253mm / 8.0 sq.ft, CM 152mm / 4.75 sq.ft, CS 72mm / 2.25 sq.ft), 100% waterproof, termite-proof, pre-finished, and backed by a 15-year warranty.",
-      "details": {
-        "Series": "Contour Curved CPC",
-        "Material": "CPC (Calcium Polymer Composite)",
-        "Thickness": "25 MM",
-        "Length": "2900 MM",
-        "Widths & Area": "CL: 253mm (8.0 SQF) | CM: 152mm (4.75 SQF) | CS: 72mm (2.25 SQF)",
-        "Box Packing": "6 PCS / 30 SQF Per Box (2 CL + 2 CM + 2 CS)",
-        "Pricing": "CS ₹600 | CM ₹1,200 | CL ₹1,800 per PC",
-        "Warranty": "15 Years"
-      },
-      "images": [
-        {
-          "url": "https://res.cloudinary.com/dcezlxt8r/image/upload/f_auto,q_auto/v1796215348/contour-bronze-jute.jpg",
-          "alt": "Goals Contour Bronze Jute 25mm Curved Wall Panel",
-          "name": "Contour Bronze Jute"
-        },
-        {
-          "url": "https://res.cloudinary.com/dcezlxt8r/image/upload/f_auto,q_auto/v1796215348/contour-windsor-oak.jpg",
-          "alt": "Goals Contour Windsor Oak 25mm Curved Wall Panel",
-          "name": "Contour Windsor Oak"
-        },
-        {
-          "url": "https://res.cloudinary.com/dcezlxt8r/image/upload/f_auto,q_auto/v1796215348/contour-antique-gold.jpg",
-          "alt": "Goals Contour Antique Gold 25mm Curved Wall Panel",
-          "name": "Contour Antique Gold"
-        },
-        {
-          "url": "https://res.cloudinary.com/dcezlxt8r/image/upload/f_auto,q_auto/v1796215348/contour-silver-jute.jpg",
-          "alt": "Goals Contour Silver Jute 25mm Curved Wall Panel",
-          "name": "Contour Silver Jute"
-        },
-        {
-          "url": "https://res.cloudinary.com/dcezlxt8r/image/upload/f_auto,q_auto/v1796215348/contour-antique-copper.jpg",
-          "alt": "Goals Contour Antique Copper 25mm Curved Wall Panel",
-          "name": "Contour Antique Copper"
-        },
-        {
-          "url": "https://res.cloudinary.com/dcezlxt8r/image/upload/f_auto,q_auto/v1796215348/contour-tuscan-brown.jpg",
-          "alt": "Goals Contour Tuscan Brown 25mm Curved Wall Panel",
-          "name": "Contour Tuscan Brown"
-        }
-      ],
-      "priceValue": 600,
-      "currency": "INR",
-      "availability": "in_stock",
-      "condition": "new",
-      "brand": "Goals Floors"
     }
   ],
   "accessoriesTitle": "ACCESSORIES",
@@ -902,9 +848,9 @@
       "image": "https://res.cloudinary.com/dcezlxt8r/image/upload/f_auto,q_auto/v1774970794/charcoal-gray_paneled_wall..jpg"
     },
     {
-      "label": "Goals Laminate Flooring",
-      "href": "/products/laminate-flooring",
-      "image": "https://res.cloudinary.com/dcezlxt8r/image/upload/f_auto,q_auto/v1775544853/oak_color_laminate_flooring_installed_images.png"
+      "label": "Goals Contour Curved Panels",
+      "href": "/products/contour-panels",
+      "image": "https://res.cloudinary.com/dcezlxt8r/image/upload/f_auto,q_auto/v1796216562/contour-windsor-oak-installed.jpg"
     },
     {
       "label": "Goals WPC Baffle Ceiling",

@@ -11,6 +11,7 @@ export function aggregateProductKnowledge(productName: string) {
     "Herringbone Flooring": "herringbone-laminate-flooring.json",
     "Hybrid Flooring": "hybrid-laminate-flooring.json",
     "Wall Panels": "wall-panels.json",
+    "Contour Panels": "contour-panels.json",
     "Cobra PU Stone": "cobra-pu-stone.json",
     "Exterior Louvers": "wpc-exterior-louvers.json",
     "Charcoal Moulding": "tokyo-charcoal-moulding.json",

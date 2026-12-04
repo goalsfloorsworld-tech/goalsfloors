@@ -38,6 +38,10 @@ const SEO_HUB_CONTENT: Record<string, { title: string; description: string }> = 
     title: "Waterproof WPC Wall Panels for Modern Interiors",
     description: "Upgrade homes and commercial spaces with waterproof WPC wall panels designed for modern interiors. These termite-resistant decorative panels create premium TV units, bedroom feature walls, office cabins, and reception areas with minimal maintenance and a natural wood finish."
   },
+  "contour-panels": {
+    title: "Contour 25mm Curved CPC Wall Panels in Gurgaon & India",
+    description: "Explore Contour Wall Panels in Gurgaon & Delhi NCR—25mm thick Calcium Polymer Composite (CPC) curved architectural panels in CL (253mm), CM (152mm), and CS (72mm) widths. 100% waterproof, termite-proof, pre-finished, and backed by a 15-year warranty."
+  },
   "wpc-exterior-louvers": {
     title: "WPC Exterior Louvers for Modern Facades",
     description: "Enhance building exteriors with UV-resistant WPC exterior louvers that combine the appearance of natural wood with long-lasting durability. Ideal for facades, balconies, boundary walls, and commercial elevations requiring weather resistance and low maintenance."

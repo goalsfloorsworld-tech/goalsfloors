@@ -2142,6 +2142,36 @@ export const FAQ_DATABASE: Record<string, FAQItem> = {
     id: "timber_26",
     question: "I don't know if WPC Timber Tubes are right for my project. Can you help me choose?",
     answer: "If you want to create a stunning vertical room divider, heavy ceiling rafters, or an exterior wooden facade—and want it to last decades without maintenance—WPC Timber Tubes are exactly what you need."
+  },
+  "contour_1": {
+    id: "contour_1",
+    question: "What are Contour Wall Panels?",
+    answer: "[Contour Panels](/products/contour-panels) are 25mm thick curved architectural wall and ceiling panels made from high-density Calcium Polymer Composite (CPC). They come in three interlocking widths—CL (253mm), CM (152mm), and CS (72mm)—in a 2900mm height and 6 luxury finishes."
+  },
+  "contour_2": {
+    id: "contour_2",
+    question: "What is the price of Contour Panels in Gurgaon?",
+    answer: "Contour Wall Panels are priced by width: CS (72mm, 2.25 SQF) is ₹600/PC, CM (152mm, 4.75 SQF) is ₹1,200/PC, and CL (253mm, 8.00 SQF) is ₹1,800/PC (taxes, freight & installation extra). Check [Contour Panels](/products/contour-panels) for full specs."
+  },
+  "contour_3": {
+    id: "contour_3",
+    question: "Are Contour CPC Panels waterproof and termite proof?",
+    answer: "Yes! [Contour Panels](/products/contour-panels) have a 100% waterproof and termite-proof Calcium Polymer Composite (CPC) core, making them ideal for damp-prone (seelan) walls in Gurgaon and Delhi NCR, backed by a 15-year warranty."
+  },
+  "contour_4": {
+    id: "contour_4",
+    question: "How many panels come in a Contour box?",
+    answer: "A standard Contour box packs 6 pieces—2 CL, 2 CM, and 2 CS panels—covering 30 SQF total. You can also order individual profile widths for custom layouts."
+  },
+  "contour_5": {
+    id: "contour_5",
+    question: "Which colors are available in Contour Wall Panels?",
+    answer: "Goals Floors offers 6 curated Contour finishes: Bronze Jute, Windsor Oak, Antique Gold, Silver Jute, Antique Copper, and Tuscan Brown. View all 6 on the [Contour Panels](/products/contour-panels) page."
+  },
+  "contour_6": {
+    id: "contour_6",
+    question: "Can LED strip lights be used with Contour Panels?",
+    answer: "Yes! Because CL, CM, and CS share a uniform 25mm depth, slim LED aluminum channels fit cleanly between vertical Contour strips for warm architectural cove lighting."
   }
 };
 
@@ -2154,6 +2184,7 @@ export const ROUTE_TO_TOPIC_MAP: Record<string, string[]> = {
   "/contact": ["contact_1", "contact_2", "contact_3", "contact_4", "contact_5", "contact_6", "contact_7", "contact_8", "contact_9", "contact_10", "contact_11", "contact_12"],
   "/dealer": ["dealer_1", "dealer_2", "dealer_3", "dealer_4", "dealer_5", "dealer_6", "dealer_7", "dealer_8", "dealer_9", "dealer_10", "dealer_11", "dealer_12", "dealer_13", "dealer_14", "dealer_15", "dealer_16"],
   "/products/wall-panels": ["panels_1", "panels_2", "panels_3", "panels_4", "panels_5", "panels_6", "panels_7", "panels_8", "panels_9", "panels_10", "panels_11", "panels_12", "panels_13", "panels_14", "panels_15", "panels_16", "panels_17", "panels_18", "panels_19", "panels_20", "panels_21", "panels_22", "panels_23", "panels_24", "panels_25", "panels_26", "panels_27", "panels_28", "panels_29", "panels_30", "panels_31", "panels_32", "panels_33", "panels_34", "panels_35", "panels_36", "panels_37", "panels_38", "panels_39", "panels_40", "panels_41", "panels_42", "panels_43", "panels_44", "panels_45", "panels_46", "panels_47", "panels_48", "panels_49", "panels_50", "panels_51", "panels_52", "panels_53", "panels_54", "panels_55", "panels_56", "panels_57", "panels_58", "panels_59", "panels_60", "panels_61", "panels_62"],
+  "/products/contour-panels": ["contour_1", "contour_2", "contour_3", "contour_4", "contour_5", "contour_6"],
   "/products/tokyo-charcoal-moulding": ["tokyo_1", "tokyo_2", "tokyo_3", "tokyo_4", "tokyo_5", "tokyo_6", "tokyo_7", "tokyo_8", "tokyo_9", "tokyo_10", "tokyo_11", "tokyo_12", "tokyo_13", "tokyo_14", "tokyo_15", "tokyo_16", "tokyo_17", "tokyo_18", "tokyo_19", "tokyo_20", "tokyo_21", "tokyo_22", "tokyo_23", "tokyo_24", "tokyo_25", "tokyo_26", "tokyo_27", "tokyo_28", "tokyo_29", "tokyo_30", "tokyo_31", "tokyo_32", "tokyo_33"],
   "/products/cobra-pu-stone": ["cobra_1", "cobra_2", "cobra_3", "cobra_4", "cobra_5", "cobra_6", "cobra_7", "cobra_8", "cobra_9", "cobra_10", "cobra_11", "cobra_12", "cobra_13", "cobra_14", "cobra_15", "cobra_16", "cobra_17", "cobra_18", "cobra_19", "cobra_20"],
   "/products/spc-flooring": ["spcfloor_1", "spcfloor_2", "spcfloor_3", "spcfloor_4", "spcfloor_5", "spcfloor_6", "spcfloor_7", "spcfloor_8", "spcfloor_9", "spcfloor_10", "spcfloor_11", "spcfloor_12", "spcfloor_13", "spcfloor_14", "spcfloor_15", "spcfloor_16", "spcfloor_17", "spcfloor_18", "spcfloor_19", "spcfloor_20", "spcfloor_21", "spcfloor_22", "spcfloor_23", "spcfloor_24", "spcfloor_25", "spcfloor_26"],

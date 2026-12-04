@@ -218,6 +218,20 @@ export default function Navbar() {
                       <h3 className="text-xs font-bold text-amber-600 uppercase tracking-widest mb-4 border-b border-gray-100 dark:border-gray-800 pb-2">Wall Panels (Indoor)</h3>
                       <ul className="space-y-3">
                         <li><Link href="/products/wall-panels" onClick={() => setIsDesktopProductsOpen(false)} className="group/item text-gray-900 dark:text-gray-300 hover:text-amber-700 dark:hover:text-amber-500 text-sm transition-colors flex items-center gap-2 font-medium"><div className="w-1.5 h-1.5 rounded-full bg-amber-500 opacity-0 group-hover/item:opacity-100 transition-opacity"></div>Wall Panels</Link></li>
+                        <li>
+                          <Link href="/products/contour-panels" onClick={() => setIsDesktopProductsOpen(false)} className="group/item text-gray-900 dark:text-gray-300 hover:text-amber-700 dark:hover:text-amber-500 text-sm transition-colors flex items-center gap-2 font-medium">
+                            <div className="w-1.5 h-1.5 rounded-full bg-amber-500 opacity-0 group-hover/item:opacity-100 transition-opacity"></div>
+                            <span>Contour Panels</span>
+                            <span className="relative inline-flex items-center px-1.5 py-0.5 text-[9px] font-black uppercase tracking-wider bg-red-600 text-white rounded-sm leading-none ml-0.5">
+                              NEW
+                              <svg viewBox="0 0 12 12" className="w-2.5 h-2.5 text-red-500 absolute -top-1.5 -right-2 pointer-events-none" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
+                                <line x1="2" y1="7" x2="5" y2="2" />
+                                <line x1="5" y1="8.5" x2="9.5" y2="5" />
+                                <line x1="6.5" y1="10.5" x2="11" y2="9.5" />
+                              </svg>
+                            </span>
+                          </Link>
+                        </li>
                         <li><Link href="/products/upfit-panels" onClick={() => setIsDesktopProductsOpen(false)} className="group/item text-gray-900 dark:text-gray-300 hover:text-amber-700 dark:hover:text-amber-500 text-sm transition-colors flex items-center gap-2 font-medium"><div className="w-1.5 h-1.5 rounded-full bg-amber-500 opacity-0 group-hover/item:opacity-100 transition-opacity"></div>Upfit Panels</Link></li>
                         <li><Link href="/products/tokyo-charcoal-moulding" onClick={() => setIsDesktopProductsOpen(false)} className="group/item text-gray-900 dark:text-gray-300 hover:text-amber-700 dark:hover:text-amber-500 text-sm transition-colors flex items-center gap-2 font-medium"><div className="w-1.5 h-1.5 rounded-full bg-amber-500 opacity-0 group-hover/item:opacity-100 transition-opacity"></div>Tokyo Moulding</Link></li>
                         <li><Link href="/products/cobra-pu-stone" onClick={() => setIsDesktopProductsOpen(false)} className="group/item text-gray-900 dark:text-gray-300 hover:text-amber-700 dark:hover:text-amber-500 text-sm transition-colors flex items-center gap-2 font-medium"><div className="w-1.5 h-1.5 rounded-full bg-amber-500 opacity-0 group-hover/item:opacity-100 transition-opacity"></div>Cobra PU Stone</Link></li>
@@ -379,6 +393,17 @@ export default function Navbar() {
                     <h4 className="text-[10px] font-bold text-amber-600 uppercase tracking-widest">Wall Panels (Indoor)</h4>
                     <div className="flex flex-col gap-2">
                       <Link href="/products/wall-panels" onClick={toggleMenu} className="text-base font-medium text-txt-main hover:text-amber-600 transition-colors">Wall Panels</Link>
+                      <Link href="/products/contour-panels" onClick={toggleMenu} className="text-base font-medium text-txt-main hover:text-amber-600 transition-colors inline-flex items-center gap-2">
+                        <span>Contour Panels</span>
+                        <span className="relative inline-flex items-center px-1.5 py-0.5 text-[9px] font-black uppercase tracking-wider bg-red-600 text-white rounded-sm leading-none">
+                          NEW
+                          <svg viewBox="0 0 12 12" className="w-2.5 h-2.5 text-red-500 absolute -top-1.5 -right-2 pointer-events-none" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
+                            <line x1="2" y1="7" x2="5" y2="2" />
+                            <line x1="5" y1="8.5" x2="9.5" y2="5" />
+                            <line x1="6.5" y1="10.5" x2="11" y2="9.5" />
+                          </svg>
+                        </span>
+                      </Link>
                       <Link href="/products/upfit-panels" onClick={toggleMenu} className="text-base font-medium text-txt-main hover:text-amber-600 transition-colors">Upfit Panels</Link>
                       <Link href="/products/tokyo-charcoal-moulding" onClick={toggleMenu} className="text-base font-medium text-txt-main hover:text-amber-600 transition-colors">Tokyo Moulding</Link>
                       <Link href="/products/cobra-pu-stone" onClick={toggleMenu} className="text-base font-medium text-txt-main hover:text-amber-600 transition-colors">Cobra PU Stone</Link>
