@@ -172,10 +172,11 @@ export default function McpServerPage() {
       return;
     }
 
+    const loadedLogs = res.logs || [];
     setUsers(res.users || []);
     setControls(res.controls || null);
-    setLogs(res.logs || []);
-    setTotalLogs(res.totalLogs ?? (res.logs?.length || 0));
+    setLogs(loadedLogs);
+    setTotalLogs(res.totalLogs ?? loadedLogs.length);
     setHasMoreLogs(Boolean(res.hasMoreLogs));
     setAdminInfo(res.admin || null);
     const initialRates: Record<string, number> = {};
@@ -209,10 +210,11 @@ export default function McpServerPage() {
       if (!dashRes.success) {
         setAccessError(dashRes.error || "Access Denied");
       } else {
+        const loadedLogs = dashRes.logs || [];
         setUsers(dashRes.users || []);
         setControls(dashRes.controls || null);
-        setLogs(dashRes.logs || []);
-        setTotalLogs(dashRes.totalLogs ?? (dashRes.logs?.length || 0));
+        setLogs(loadedLogs);
+        setTotalLogs(dashRes.totalLogs ?? loadedLogs.length);
         setHasMoreLogs(Boolean(dashRes.hasMoreLogs));
         setAdminInfo(dashRes.admin || null);
         const initialRates: Record<string, number> = {};
@@ -407,8 +409,9 @@ export default function McpServerPage() {
       showToast("error", res.error || "Failed loading logs.");
       return;
     }
-    setLogs(res.logs || []);
-    setTotalLogs(res.totalCount ?? (res.logs?.length || 0));
+    const nextLogs = res.logs || [];
+    setLogs(nextLogs);
+    setTotalLogs(res.totalCount ?? nextLogs.length);
     setHasMoreLogs(Boolean(res.hasMore));
     setExpandedLogId(null);
   };
