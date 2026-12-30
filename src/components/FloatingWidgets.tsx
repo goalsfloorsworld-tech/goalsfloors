@@ -5,6 +5,7 @@ import dynamic from "next/dynamic";
 import WhatsAppFloat from "@/components/whatsapp-float";
 
 const GoalsAIWidget = dynamic(() => import("@/components/GoalsAIWidget"), { ssr: false });
+const GoluBuddy = dynamic(() => import("@/components/golu/GoluBuddy"), { ssr: false });
 
 export default function FloatingWidgets() {
   const [showWidgets, setShowWidgets] = useState(false);
@@ -21,6 +22,7 @@ export default function FloatingWidgets() {
     <>
       <WhatsAppFloat />
       {showWidgets && <GoalsAIWidget />}
+      {showWidgets && <GoluBuddy />}
     </>
   );
 }
