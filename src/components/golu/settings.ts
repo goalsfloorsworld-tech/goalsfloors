@@ -52,6 +52,9 @@ export function goluSettings({ navigate, openConsultant, ask }: { navigate: Goto
     random: 'normal',
     progress: true,
     guardSubmit: false, // the site's own form checks stay in charge
+    fps: 30, // 3D frames per second. Up to 60
+    sharp: 1.25, // picture sharpness, 1 to 2
+    antialias: false, // true gives smoother edges
     navigate,
     ai: ask, // typed questions go to the site's own /api/chat-ai
     site: { name: 'Goals Floors' },

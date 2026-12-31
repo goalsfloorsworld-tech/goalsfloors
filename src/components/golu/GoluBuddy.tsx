@@ -9,12 +9,12 @@ import { goluSettings } from "./settings";
  * Golu, the 3D robot. To remove it completely, delete <GoluBuddy /> from FloatingWidgets.tsx.
  *
  * While Golu is on screen it takes the place of the round "Goals Consultant" button. The consultant
- * chat itself is untouched and opens from Golu. If 3D is not available, the old button simply stays.
+ * chat itself is untouched and opens from Golu. Golu appears only once its 3D is ready, which happens in
+ * the background. Until then, or if 3D is not available, the old button simply stays.
  */
 
 interface Buddy {
   host: HTMLElement;
-  noGL?: boolean;
   open(on: boolean): void;
   destroy(): void;
 }
@@ -24,7 +24,7 @@ declare global {
   }
 }
 
-const SCRIPT = "/golu/golu.js?v=2"; // raise the number whenever public/golu/golu.js changes
+const SCRIPT = "/golu/golu.js?v=3"; // raise the number whenever public/golu/golu.js changes
 const ROUND_BUTTON = ".goals-ai-widget-container > .group";
 
 let loading: Promise<void> | null = null;
@@ -96,15 +96,19 @@ export default function GoluBuddy() {
     load()
       .then(() => {
         if (gone || !window.Saathi) return;
-        golu = window.Saathi.start(goluSettings({ navigate: (url) => router.push(url), openConsultant, ask }));
-        if (golu.noGL) {
-          golu.destroy();
-          golu = undefined;
-          return;
-        }
-        root.classList.add("golu-on");
-        watcher.observe(document.body, { attributes: true, attributeFilter: ["style"] });
-        stepAside();
+        const ready = (ok: boolean, buddy: Buddy) => {
+          if (gone) return;
+          golu = buddy;
+          root.classList.toggle("golu-on", ok);
+          if (ok) {
+            watcher.observe(document.body, { attributes: true, attributeFilter: ["style"] });
+            stepAside();
+          } else {
+            watcher.disconnect();
+            buddy.destroy();
+          }
+        };
+        golu = window.Saathi.start({ ...goluSettings({ navigate: (url) => router.push(url), openConsultant, ask }), ready });
       })
       .catch((error) => console.warn("[Golu]", error));
 
