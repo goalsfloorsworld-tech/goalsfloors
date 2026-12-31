@@ -7,17 +7,22 @@ import { motion, AnimatePresence } from "framer-motion";
 export default function CursorFireflies() {
   const { theme, systemTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
-  const [mousePos, setMousePos] = useState({ x: -100, y: -100 });
   const [particles, setParticles] = useState<any[]>([]);
 
   useEffect(() => {
     setMounted(true);
   }, []);
 
+  const currentTheme = theme === "system" ? systemTheme : theme;
+  const isDark = mounted && currentTheme === "dark";
+
   useEffect(() => {
+    if (!isDark) {
+      setParticles([]);
+      return;
+    }
+
     const handleMouseMove = (e: MouseEvent) => {
-      setMousePos({ x: e.clientX, y: e.clientY });
-      
       // Add a particle randomly (Firefly effect)
       if (Math.random() > 0.3) {
         const id = Math.random().toString(36).substr(2, 9);
@@ -39,15 +44,11 @@ export default function CursorFireflies() {
       }
     };
 
-    window.addEventListener("mousemove", handleMouseMove);
+    window.addEventListener("mousemove", handleMouseMove, { passive: true });
     return () => window.removeEventListener("mousemove", handleMouseMove);
-  }, []);
+  }, [isDark]);
 
-  if (!mounted) return null;
-  
-  // Only show in dark mode
-  const currentTheme = theme === "system" ? systemTheme : theme;
-  if (currentTheme !== "dark") return null;
+  if (!isDark) return null;
 
   return (
     <div className="pointer-events-none fixed inset-0 z-[9999] overflow-hidden">
