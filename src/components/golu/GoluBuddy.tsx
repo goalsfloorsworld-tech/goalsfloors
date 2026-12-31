@@ -24,7 +24,7 @@ declare global {
   }
 }
 
-const SCRIPT = "/golu/golu.js?v=3"; // raise the number whenever public/golu/golu.js changes
+const SCRIPT = "/golu/golu.js?v=4"; // raise the number whenever public/golu/golu.js changes
 const ROUND_BUTTON = ".goals-ai-widget-container > .group";
 
 let loading: Promise<void> | null = null;
