@@ -61,6 +61,33 @@ body.fullscreen-viewer-open .goals-ai-widget-container {
   }
 }
 
+/* The round chat button waits for the 3D robot: it comes only if the robot is late, or not coming at all (.golu-off).
+   Once the robot is there (.golu-on) it fades and is then really gone. A browser that can't wait hides it at once */
+@keyframes golu-late {
+  from {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+.goals-ai-widget-container > .group {
+  animation: golu-late 0.3s 4s backwards;
+  transition: opacity 0.3s, transform 0.3s, display 0.3s allow-discrete;
+}
+.golu-off .goals-ai-widget-container > .group {
+  animation: none;
+}
+.golu-on .goals-ai-widget-container > .group {
+  display: none;
+  opacity: 0;
+  transform: scale(0.7);
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .goals-ai-widget-container > .group {
+    transition: none;
+  }
+}
+
 /* Mobile Image Lightbox */
 .mobile-lightbox-overlay {
   display: none;

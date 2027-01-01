@@ -49,7 +49,7 @@ const QUIZ_MARK = '[ACTION:TRIGGER_QUIZ]'; // where it stands in an answer, the 
 
 const GREETING: Message = {
   role: "assistant",
-  content: "Hello! I'm goals-ai, your Goals Floors consultant. Ask me about a floor, a wall, a price or your whole project.\n\n" + QUIZ_MARK
+  content: "Hello! I'm Goals AI, your Goals Floors consultant. Ask me about a floor, a wall, a price or your whole project.\n\n" + QUIZ_MARK
 };
 
 export default function GoalsAIWidget() {
@@ -464,7 +464,7 @@ export default function GoalsAIWidget() {
             exit={{ opacity: 0, scale: 0.9, y: 20 }}
             transition={{ type: "spring", damping: 25, stiffness: 200, mass: 0.5 }}
             role="dialog"
-            aria-label="goals-ai chat"
+            aria-label="Goals AI chat"
             style={LOOK}
             className="absolute bottom-[-8px] md:bottom-2 right-[-8px] md:right-0 w-[calc(100vw-16px)] md:w-[440px] lg:w-[480px] h-[calc(100dvh-76px)] md:h-[calc(100dvh-64px)] md:max-h-[820px] z-20 flex flex-col"
           >
@@ -479,7 +479,7 @@ export default function GoalsAIWidget() {
                     </div>
                   </div>
                   <div className="min-w-0">
-                    <h3 className="text-white font-bold text-[17px] leading-tight">goals-ai</h3>
+                    <h3 className="text-white font-bold text-[17px] leading-tight">Goals AI</h3>
                     <p className="text-white/90 text-[13px] leading-snug truncate">
                       {isQuizMode ? "Product match quiz" : isOfferFormOpen ? "Your offer" : "Goals Floors consultant"}
                     </p>
@@ -549,7 +549,7 @@ export default function GoalsAIWidget() {
                           >
                             <MessageText text={msg.content.replaceAll(QUIZ_MARK, "").trim()} />
                             {isLoading && newest && msg.content === "" && (
-                              <span className="flex gap-[5px] items-center h-[22px]" aria-label="goals-ai is thinking">
+                              <span className="flex gap-[5px] items-center h-[22px]" aria-label="Goals AI is thinking">
                                 {[0, 0.16, 0.32].map((delay) => (
                                   <motion.span key={delay} animate={{ opacity: [0.25, 1, 0.25], y: [0, -3, 0] }} transition={{ repeat: Infinity, duration: 1.2, delay }} className="w-[7px] h-[7px] bg-[var(--ga-main)] rounded-full" />
                                 ))}
@@ -660,7 +660,7 @@ export default function GoalsAIWidget() {
             <motion.button
               key="fab"
               onClick={() => setIsOpen(true)}
-              aria-label="Chat with goals-ai"
+              aria-label="Chat with Goals AI"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               className="w-14 h-14 rounded-full flex items-center justify-center relative z-20 shadow-[0_10px_30px_rgba(0,0,0,0.3)] bg-slate-900"

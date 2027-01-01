@@ -1,28 +1,27 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useSyncExternalStore } from "react";
 import dynamic from "next/dynamic";
+import { preload } from "react-dom";
 import WhatsAppFloat from "@/components/whatsapp-float";
+import { GOLU_SCRIPT } from "@/components/golu/script";
 
 const GoalsAIWidget = dynamic(() => import("@/components/GoalsAIWidget"), { ssr: false });
 const GoluBuddy = dynamic(() => import("@/components/golu/GoluBuddy"), { ssr: false });
 
-export default function FloatingWidgets() {
-  const [showWidgets, setShowWidgets] = useState(false);
+const never = () => () => {};
 
-  useEffect(() => {
-    // Delay loading heavy widgets until after main content has hydrated
-    const timer = setTimeout(() => {
-      setShowWidgets(true);
-    }, 3500);
-    return () => clearTimeout(timer);
-  }, []);
+export default function FloatingWidgets() {
+  // The chat and the robot start as soon as the page is interactive. Until then only the robot's file is fetched,
+  // at low priority, so it never holds up the page's own pictures and code
+  const interactive = useSyncExternalStore(never, () => true, () => false);
+  preload(GOLU_SCRIPT, { as: "script", fetchPriority: "low" });
 
   return (
     <>
       <WhatsAppFloat />
-      {showWidgets && <GoalsAIWidget />}
-      {showWidgets && <GoluBuddy />}
+      {interactive && <GoalsAIWidget />}
+      {interactive && <GoluBuddy />}
     </>
   );
 }

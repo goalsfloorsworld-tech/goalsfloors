@@ -76,7 +76,7 @@ export function goluSettings({ navigate }: { navigate: (url: string) => void }) 
   return {
     avatar: 'robot',
     color: 'orange',
-    name: 'goals-ai',
+    name: 'Goals AI',
     lang: 'en',
     font: 'page',
     random: 'normal',
@@ -105,7 +105,7 @@ export function goluSettings({ navigate }: { navigate: (url: string) => void }) 
       { when: 'page', url: '/products/*', once: 'visit', wait: 1, say: 'Want to know if this suits your room? Ask me.', play: 'curious' },
       { when: 'page', url: '/sample-kit', once: 'visit', say: 'Ten real pieces to touch at home. Scroll on, I will wait.', play: 'happy' },
       { when: 'page', url: '/compare', once: 'visit', say: 'Pick two materials and I will watch who wins.', play: 'think' },
-      { when: 'load', say: ["Hi! I'm goals-ai. What are we making over, a floor or a wall?", "Hello! I'm goals-ai. Press me and ask about any floor or wall."], play: 'wave', buttons: [{ text: 'Show me around', tour: true }, quiz] },
+      { when: 'load', say: ["Hi! I'm Goals AI. What are we making over, a floor or a wall?", "Hello! I'm Goals AI. Press me and ask about any floor or wall."], play: 'wave', buttons: [{ text: 'Show me around', tour: true }, quiz] },
 
       // --- cursor on a link or button ---
       { when: 'hover', url: '/blogs/*', on: '.wp-content a[href]', say: articleLink, play: 'point' },

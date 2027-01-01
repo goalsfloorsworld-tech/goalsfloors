@@ -3,15 +3,17 @@
 import { useEffect } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { listen, SEAT, type ChatState } from "@/components/goals-ai/bridge";
+import { GOLU_SCRIPT } from "./script";
 import { goluSettings } from "./settings";
 
 /**
- * goals-ai, the 3D robot. To remove it completely, delete <GoluBuddy /> from FloatingWidgets.tsx.
+ * goals-ai, the 3D robot. To remove it completely, delete <GoluBuddy /> and the preload from
+ * FloatingWidgets.tsx, and the .golu rules from globals.css.
  *
  * While the robot is on screen it takes the place of the round chat button. Pressing it opens the site's own
  * chat (GoalsAIWidget), and the robot then sits in that window's header. Its 3D gets ready in the background. Then it
- * slides in from the right (`enter` in settings.ts) while the round button fades out. If 3D is not available, the
- * round button simply stays.
+ * slides in from the right (`enter` in settings.ts). The round button shows only if the robot takes longer than a
+ * few seconds, or if 3D is not available (.golu-on and .golu-off in globals.css).
  */
 
 interface Buddy {
@@ -26,20 +28,11 @@ declare global {
   }
 }
 
-const SCRIPT = "/golu/golu.js?v=9"; // raise the number whenever public/golu/golu.js changes
-const ROUND_BUTTON = ".goals-ai-widget-container > .group";
-
-// the button fades while the robot is on its way, and is then really gone. A browser that can't wait hides it at once
-const STYLE = `
-${ROUND_BUTTON}{transition:opacity .3s,transform .3s,display .3s allow-discrete}
-.golu-on ${ROUND_BUTTON}{display:none;opacity:0;transform:scale(.7);pointer-events:none}
-@media (prefers-reduced-motion:reduce){${ROUND_BUTTON}{transition:none}}`;
-
 let loading: Promise<void> | null = null;
 const load = () =>
   (loading ??= new Promise<void>((done, fail) => {
     const s = document.createElement("script");
-    s.src = SCRIPT;
+    s.src = GOLU_SCRIPT;
     s.async = true;
     s.dataset.auto = "off";
     s.onload = () => done();
@@ -56,10 +49,11 @@ export default function GoluBuddy() {
   const hidden = pathname.startsWith("/write-blog"); // the editor needs the whole screen
 
   useEffect(() => {
+    const root = document.documentElement;
+    root.classList.toggle("golu-off", hidden);
     if (hidden) return;
     let gone = false;
     let golu: Buddy | undefined;
-    const root = document.documentElement;
 
     // full screen panels lock body scroll, and the robot steps aside for them. Not for the chat: it sits in there
     const stepAside = () => {
@@ -78,6 +72,7 @@ export default function GoluBuddy() {
           if (gone) return;
           golu = buddy;
           root.classList.toggle("golu-on", ok);
+          root.classList.toggle("golu-off", !ok);
           window.dispatchEvent(new Event("goals-ai:robot"));
           if (ok) {
             watcher.observe(document.body, { attributes: true, attributeFilter: ["style"] });
@@ -89,7 +84,10 @@ export default function GoluBuddy() {
         };
         golu = window.Saathi.start({ ...goluSettings({ navigate: (url) => router.push(url) }), ready });
       })
-      .catch((error) => console.warn("[goals-ai]", error));
+      .catch((error) => {
+        root.classList.add("golu-off");
+        console.warn("[goals-ai]", error);
+      });
 
     return () => {
       gone = true;
@@ -100,5 +98,5 @@ export default function GoluBuddy() {
     };
   }, [hidden, router]);
 
-  return <style>{STYLE}</style>;
+  return null;
 }
