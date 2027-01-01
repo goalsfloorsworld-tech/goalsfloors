@@ -30,6 +30,12 @@ const productOf = (link: Element) =>
 
 const OUR_SITE = ['goalsfloors.com'];
 
+const readable = (slug: string) =>
+  decodeURIComponent(slug)
+    .replace(/-/g, ' ')
+    .replace(/\b(spc|wpc|pvc|upvc|pu|cpc|hdf|mdf|uv|ncr)\b/g, (word) => word.toUpperCase())
+    .replace(/\b(india|gurgaon|gurugram|delhi|noida|tokyo)\b/g, (word) => word[0].toUpperCase() + word.slice(1));
+
 // Articles link to our own products and to other websites alike, so here the line names the place first.
 // Everything that is not a product gets the robot's default line: which page, or which other website, and if it is a new tab.
 const articleLink = (element: Element) => {
@@ -39,7 +45,7 @@ const articleLink = (element: Element) => {
   const product = /^\/products\//.test(link.pathname) && productOf(link);
   if (product) return `This takes you to our ${product[0]} page. ${product[1]}${tab}`;
   const article = link.pathname.match(/^\/blogs\/([^/]+)/)?.[1];
-  return article ? `This takes you to our article on ${decodeURIComponent(article).replace(/-/g, ' ')}.${tab}` : null;
+  return article ? `This takes you to our article on ${readable(article)}.${tab}` : null;
 };
 
 /** A few questions of the page that is open now. Pressing one opens the chat with its answer. */

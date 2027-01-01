@@ -161,6 +161,9 @@ const TOPICS: Record<string, QA[]> = {
     ['What suits an office?', `For floors, ${SPC} or ${LAM}. For the reception wall, ${PAN} or ${COB}. For the ceiling, ${BAF}.`],
     ['Which wall product looks like real stone?', `${COB}. It is light, needs no cement and comes in 30 mm and 60 mm thickness.`],
     ['Are the prices on the site final?', `They are the listed prices for material. Taxes, freight and installation can be extra, so ask for a full quotation on the ${CONTACT}.`],
+    ['Which floor is best for a kitchen?', `${SPC} or ${HYB}. Both are 100% waterproof, so spills and wet mopping are fine.`],
+    ['Which floor is best for a bedroom?', `${LAM} feels warm and starts at ₹90 per sq.ft. ${HER} gives the zigzag look at ₹189.`],
+    ['What can I use in a bathroom?', `In the dry area, ${SPC} or ${HYB} for the floor and ${PAN} for the walls. Keep them away from direct shower water.`],
   ],
 
   // ---------- Compare ----------
@@ -443,6 +446,7 @@ const TOPICS: Record<string, QA[]> = {
   // ---------- More for pages that already had questions ----------
   home_more: [
     ['How fast can material reach my site?', `Goals Floors offers 2-hour express dispatch in Gurgaon and NCR. Traffic or stock can delay it, so order early if your date is fixed.`],
+    ['How long does delivery take?', `In Gurgaon and NCR, material in stock is sent by 2-hour express dispatch, though traffic can delay it. Custom or very large orders can take 3 to 5 business days. Confirm the date for your order on the ${CONTACT}.`],
     ['Is the consultation free?', `Yes. Consultation and site measurement are free. Book it from this page or from the ${CONTACT}.`],
     ['How do I compare two products?', `Use the side by side comparison on this page, or open the full ${COMPARE}.`],
     ['What is trending in Gurgaon right now?', `This page lists ${HER}, ${GRA}, ${PAN} and ${SPC} as the most enquired.`],

@@ -148,20 +148,33 @@ const SMALL = new Set('what which with your this that have does from will much m
 const words = (text: string) =>
   text.toLowerCase().replace(/[^a-z0-9 ]/g, ' ').split(' ').filter((w) => w.length > 2 && !SMALL.has(w)).map((w) => w.replace(/(ies|es|s)$/, ''));
 
+// How much a word tells: "kitchen" stands in few questions and says a lot, "floor" stands in many and says little
+let weights: Map<string, number> | null = null;
+const weight = (word: string) => {
+  if (!weights) {
+    const seen = new Map<string, number>();
+    for (const faq of Object.values(ALL_FAQS)) for (const w of new Set(words(faq.question))) seen.set(w, (seen.get(w) || 0) + 1);
+    weights = new Map([...seen].map(([w, n]) => [w, 1 / Math.sqrt(n)]));
+  }
+  return weights.get(word) ?? 0.25; // a word no question has, such as one in another language
+};
+
 /** The prewritten question closest to what someone typed, or null. Used when the live AI can't be reached. */
 export function closestQuestion(text: string, pathname: string): string | null {
   const asked = [...new Set(words(text))];
-  if (!asked.length) return null;
+  const total = asked.reduce((sum, w) => sum + weight(w), 0);
+  if (!total) return null;
   const route = productIn(text);
   const near = new Set(route ? product(route) : questionsFor(pathname));
   let best: string | null = null;
   let top = 0;
   for (const id of Object.keys(ALL_FAQS)) {
     const own = words(ALL_FAQS[id].question);
-    const same = asked.filter((w) => own.includes(w)).length;
-    if (!same) continue;
-    const score = same / asked.length + same / own.length + (near.has(id) ? 0.5 : 0);
+    const same = asked.filter((w) => own.includes(w));
+    const part = same.reduce((sum, w) => sum + weight(w), 0) / total;
+    if (part < 0.5) continue; // less than half of it is about the same thing
+    const score = part + (same.length / own.length) * 0.5 + (near.has(id) ? 0.3 : 0);
     if (score > top) { top = score; best = id; }
   }
-  return top >= 1 ? best : null;
+  return best;
 }
