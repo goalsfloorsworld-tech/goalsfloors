@@ -543,7 +543,7 @@ export default function GoalsAIWidget() {
                           key={idx}
                           className={`flex flex-col ${msg.role === "user" ? "items-end" : "items-start"} gap-[9px]`}
                         >
-                          <span className="sr-only">{msg.role === "user" ? "You:" : "goals-ai:"}</span>
+                          <span className="sr-only">{msg.role === "user" ? "You:" : "Goals AI:"}</span>
                           <div
                             className={`max-w-[88%] px-[13px] py-[9px] rounded-2xl break-words ${msg.role === "user" ? "bg-[var(--ga-main)] text-white rounded-ee-[5px]" : "bg-[var(--ga-soft)] rounded-es-[5px]"}`}
                           >
