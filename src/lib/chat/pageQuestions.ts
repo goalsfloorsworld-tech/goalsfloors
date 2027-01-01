@@ -144,7 +144,7 @@ export function pickQuestions(pool: string[], count: number, skip: string[] = []
   return picked;
 }
 
-const SMALL = new Set('what which with your this that have does from will much many there about into when where the and for are can you how its please tell want need'.split(' '));
+const SMALL = new Set('who was has what which with your this that have does from will much many there about into when where the and for are can you how its please tell want need'.split(' '));
 const words = (text: string) =>
   text.toLowerCase().replace(/[^a-z0-9 ]/g, ' ').split(' ').filter((w) => w.length > 2 && !SMALL.has(w)).map((w) => w.replace(/(ies|es|s)$/, ''));
 

@@ -406,7 +406,7 @@ const TOPICS: Record<string, QA[]> = {
 
   // ---------- Terms and privacy ----------
   terms: [
-    ['Can I return material?', 'Only within 3 days of delivery, and only if the box is fully sealed. Otherwise there is a no return policy.'],
+    ['What is the return policy?', 'Only within 3 days of delivery, and only if the box is fully sealed. Otherwise there is a no return policy.'],
     ['I opened one box. Can I return the rest of it?', 'No. Once a box is opened and even one piece is used, the rest of that box is not taken back.'],
     ['Where can I read about the warranty?', 'In the Warranty & Returns section of this page. The period can differ by product, so ask the team for the warranty of your product in writing.'],
     ['Is the 2-hour delivery guaranteed?', 'No. Goals Floors tries to deliver within 2 hours in Gurugram and NCR, but traffic, accidents or emergencies can delay it.'],
@@ -458,7 +458,7 @@ const TOPICS: Record<string, QA[]> = {
     ['What can you do for me in this chat?', 'I can suggest a product, tell you prices and sizes, run a short quiz, take you to the right page and pass your enquiry to the team.'],
   ],
   about_more: [
-    ['Who started Goals Floors?', 'Shakti FTN started it in 2021, backed by Goals Enterprises, which was founded by Mr. Umesh Kumar.'],
+    ['Who is the founder of Goals Floors?', 'Shakti FTN started it in 2021, backed by Goals Enterprises, which was founded by Mr. Umesh Kumar.'],
     ['Where is the head office?', 'In Sikanderpur, Gurugram. The warehouse is there too.'],
     ['What is the mission of Goals Floors?', 'To make premium wall panels and floors available at honest prices, and to end project delays with fast delivery.'],
     ['How does a project with you start?', 'Share your floor plan. The team works out the material and wastage, sends samples for approval, then dispatches after your order is confirmed.'],
