@@ -54,6 +54,7 @@ export default function GoalsAIWidget() {
   const listRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const atBottom = useRef(true); // false once the reader scrolls up, so new words don't pull them down
+  const lastTop = useRef(0);
   const typing = useRef<{ stop: () => void } | null>(null);
   const pageQuestions = useMemo(() => questionsFor(pathname), [pathname]);
 
@@ -169,10 +170,17 @@ export default function GoalsAIWidget() {
     }, 700);
   };
 
-  // Follow new words, unless the reader has scrolled up
+  // Follow new words, unless the reader has scrolled up. Also when the list gets shorter or taller
   useEffect(() => {
     const list = listRef.current;
-    if (list && atBottom.current) list.scrollTop = list.scrollHeight;
+    if (!list) return;
+    const toBottom = () => {
+      if (atBottom.current) list.scrollTop = list.scrollHeight;
+    };
+    toBottom();
+    const size = new ResizeObserver(toBottom);
+    size.observe(list);
+    return () => size.disconnect();
   }, [messages, isOpen, isQuizMode, isOfferFormOpen]);
 
   // The robot, and any other part of the site, can open this window
@@ -448,9 +456,9 @@ export default function GoalsAIWidget() {
 
                 <div className="flex items-center gap-3 relative z-10 min-w-0">
                   {/* The 3D robot sits here while the chat is open. Without it, its picture stays */}
-                  <div data-goals-ai-seat className="group/seat w-14 h-14 shrink-0 relative rounded-2xl bg-gradient-to-b from-amber-500/25 to-amber-500/5 border border-amber-500/25">
-                    <div className="absolute inset-1.5 rounded-full overflow-hidden transition-opacity group-data-[saathi-here]/seat:opacity-0">
-                      <Image src="/images/goals-ai.jpg" alt="" fill sizes="44px" className="object-cover scale-125" />
+                  <div data-goals-ai-seat className="group/seat w-16 h-14 shrink-0 relative">
+                    <div className="absolute inset-y-0.5 left-1 w-[52px] rounded-full border border-amber-500/40 overflow-hidden transition-opacity group-data-[saathi-here]/seat:opacity-0">
+                      <Image src="/images/goals-ai.jpg" alt="" fill sizes="52px" className="object-cover scale-125" />
                     </div>
                   </div>
                   <div className="min-w-0">
@@ -498,7 +506,10 @@ export default function GoalsAIWidget() {
                     ref={listRef}
                     onScroll={(e) => {
                       const list = e.currentTarget;
-                      atBottom.current = list.scrollHeight - list.scrollTop - list.clientHeight < 60;
+                      // only a scroll UP by the reader lets go of the bottom. New words make the list longer, which is not that
+                      if (list.scrollHeight - list.scrollTop - list.clientHeight < 60) atBottom.current = true;
+                      else if (list.scrollTop < lastTop.current - 2) atBottom.current = false;
+                      lastTop.current = list.scrollTop;
                     }}
                     role="log"
                     aria-live="polite"

@@ -34,10 +34,12 @@ const OUR_SITE = ['goalsfloors.com'];
 // Everything that is not a product gets the robot's default line: which page, or which other website, and if it is a new tab.
 const articleLink = (element: Element) => {
   const link = element.closest('a');
-  const product = link && productOf(link);
-  if (!link || !product || !/\/products\//.test(link.pathname)) return null;
-  if (link.origin !== location.origin && !OUR_SITE.includes(link.hostname.replace(/^www\./, ''))) return null;
-  return `This takes you to our ${product[0]} page. ${product[1]}${link.target === '_blank' ? ' Opens in a new tab.' : ''}`;
+  if (!link || (link.origin !== location.origin && !OUR_SITE.includes(link.hostname.replace(/^www\./, '')))) return null;
+  const tab = link.target === '_blank' ? ' Opens in a new tab.' : '';
+  const product = /^\/products\//.test(link.pathname) && productOf(link);
+  if (product) return `This takes you to our ${product[0]} page. ${product[1]}${tab}`;
+  const article = link.pathname.match(/^\/blogs\/([^/]+)/)?.[1];
+  return article ? `This takes you to our article on ${decodeURIComponent(article).replace(/-/g, ' ')}.${tab}` : null;
 };
 
 /** A few questions of the page that is open now. Pressing one opens the chat with its answer. */
@@ -66,6 +68,7 @@ export function goluSettings({ navigate }: { navigate: (url: string) => void }) 
       open: (question?: string) => send('open', question ? { question } : {}),
       close: () => send('close'),
       seat: SEAT, // while the chat is open the robot sits in its header
+      size: 1.9, // how big it is there, next to the seat
     },
     questions: { list: pageQuestions, first: 22, every: 60, most: 5 }, // offers a question of this page now and then
     site: { name: 'Goals Floors' },
@@ -78,7 +81,7 @@ export function goluSettings({ navigate }: { navigate: (url: string) => void }) 
       { when: 'load', say: ["Hi! I'm goals-ai. What are we making over, a floor or a wall?", "Hello! I'm goals-ai. Press me and ask about any floor or wall."], play: 'wave', buttons: [{ text: 'Show me around', tour: true }, quiz] },
 
       // --- cursor on a link or button ---
-      { when: 'hover', url: '/blogs/*', on: 'main a[href*="/products/"]', say: articleLink, play: 'point' },
+      { when: 'hover', url: '/blogs/*', on: '.wp-content a[href]', say: articleLink, play: 'point' },
       { when: 'hover', on: 'a[href^="/products/"]', say: (link: Element) => productOf(link)?.[1] || 'See this product.', play: 'happy' },
       { when: 'hover', on: 'a[href*="category=wall-panels"]', say: 'All indoor wall panels and louvers.', play: 'point' },
       { when: 'hover', on: 'a[href*="category=outdoors"]', say: 'Grass, louvers and decking for outside.', play: 'point' },
