@@ -144,8 +144,8 @@ export function pickQuestions(pool: string[], count: number, skip: string[] = []
   return picked;
 }
 
-/** How long goals-ai thinks before a prewritten answer, in milliseconds. A longer answer takes a little longer. */
-export const thinkingTime = (answer: string) => 1300 + Math.min(900, answer.length * 3);
+/** How long goals-ai thinks before a prewritten answer, in milliseconds. The chat and the robot's bubble both use it. */
+export const THINKING_TIME = 2000;
 
 const SMALL = new Set('who was has what which with your this that have does from will much many there about into when where the and for are can you how its please tell want need'.split(' '));
 const words = (text: string) =>

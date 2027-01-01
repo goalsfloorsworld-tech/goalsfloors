@@ -6,7 +6,7 @@
  * Questions and answers are not here: they are in src/lib/chat. The chat window and the robot's bubble both use them.
  */
 import { SEAT, send } from '@/components/goals-ai/bridge';
-import { ALL_FAQS, pickQuestions, questionsFor, thinkingTime } from '@/lib/chat/pageQuestions';
+import { ALL_FAQS, pickQuestions, questionsFor, THINKING_TIME } from '@/lib/chat/pageQuestions';
 
 // product page -> [name, one line, words people use for it]
 const PRODUCTS: Record<string, [string, string, string]> = {
@@ -55,7 +55,7 @@ interface Offer { text: string; answer: string; wait: number; done: () => void; 
 const offer = (id: string): Offer => ({
   text: ALL_FAQS[id].question,
   answer: ALL_FAQS[id].answer,
-  wait: thinkingTime(ALL_FAQS[id].answer),
+  wait: THINKING_TIME,
   done: () => {
     answered.add(id);
     send('answered', { faqId: id });

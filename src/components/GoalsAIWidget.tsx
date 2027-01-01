@@ -13,7 +13,7 @@ import MessageText from "./goals-ai/MessageText";
 import RobotControls from "./goals-ai/RobotControls";
 import { listen, send } from "./goals-ai/bridge";
 import { processSSEStream } from '@/lib/chat/chatUtils';
-import { ALL_FAQS, closestQuestion, pickQuestions, productIn, questionsFor, thinkingTime } from '@/lib/chat/pageQuestions';
+import { ALL_FAQS, closestQuestion, pickQuestions, productIn, questionsFor, THINKING_TIME } from '@/lib/chat/pageQuestions';
 
 // The look of the chat window. The quiz, the offer form and the offer card inside it use these too
 const LOOK = {
@@ -178,11 +178,11 @@ export default function GoalsAIWidget() {
     send('state', { state: 'thinking' });
     setMessages((prev) => [...prev, { role: "user", content: faq.question }, { role: "assistant", content: "" }]);
 
-    // A short pause, so the answer reads as a reply
+    // A moment of thinking, so the answer reads as a reply
     setTimeout(() => {
       setIsLoading(false);
       typeOut(faq.answer, [...unclicked, ...more].slice(0, 4));
-    }, thinkingTime(faq.answer));
+    }, THINKING_TIME);
   };
 
   // Follow new words, unless the reader has scrolled up. Also when the list gets shorter or taller
