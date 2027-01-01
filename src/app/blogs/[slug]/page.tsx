@@ -331,6 +331,7 @@ export default async function SingleBlogPage({
                          prose-headings:font-bold prose-headings:tracking-tight prose-a:text-amber-600 hover:prose-a:text-amber-700
                          prose-h2:text-black dark:prose-h2:text-white prose-h2:text-xl md:prose-h2:text-2xl prose-h2:font-bold prose-h2:tracking-tight
                          [&_h2_strong]:text-inherit
+                         [&_a[target=_blank]:not(:has(img))]:after:content-['_↗']
                          prose-blockquote:border-l-4 prose-blockquote:border-amber-500 prose-blockquote:bg-gray-50 dark:prose-blockquote:bg-slate-900 prose-blockquote:py-4 prose-blockquote:px-6 prose-blockquote:rounded-r-2xl prose-blockquote:font-medium prose-blockquote:italic
                          prose-strong:text-black dark:prose-strong:text-amber-100"
               dangerouslySetInnerHTML={{ __html: content }}

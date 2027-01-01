@@ -119,7 +119,9 @@ export default function VisualQuizFunnel({ onQuizComplete }: { onQuizComplete?: 
 
   useEffect(() => {
     if (containerRef.current) {
-      containerRef.current.scrollTo({ top: containerRef.current.scrollHeight, behavior: 'smooth' });
+      // the box around the quiz scrolls, not the quiz itself
+      const box = containerRef.current.parentElement;
+      box?.scrollTo({ top: box.scrollHeight, behavior: 'smooth' });
     }
   }, [history]);
 

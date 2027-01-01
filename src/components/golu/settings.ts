@@ -1,24 +1,12 @@
 /**
- * Golu, the 3D robot: everything it says and does on goalsfloors.com.
+ * goals-ai, the 3D robot: everything it says and does on goalsfloors.com.
  *
  * Read `rules` as "when this happens, say this and play that". The first rule that fits is used.
- * No rule for something? Golu falls back to its own default line.
- *
- * Prices, warranty and delivery times below were read from this site on 30 Dec 2026.
- * When they change on a page, change them here too.
+ * No rule for something? The robot falls back to its own default line.
+ * Questions and answers are not here: they are in src/lib/chat and show in the site's own chat window.
  */
-
-type Goto = (url: string) => void;
-
-interface AskData {
-  question: string;
-  history?: { role: string; content: string }[];
-}
-interface Answer {
-  say: string;
-  mood?: string;
-  goto?: string | null;
-}
+import { SEAT, send } from '@/components/goals-ai/bridge';
+import { ALL_FAQS, pickQuestions, questionsFor } from '@/lib/chat/pageQuestions';
 
 // product page -> [name, one line, words people use for it]
 const PRODUCTS: Record<string, [string, string, string]> = {
@@ -40,13 +28,29 @@ const PRODUCTS: Record<string, [string, string, string]> = {
 const productOf = (link: Element) =>
   PRODUCTS[(link.closest('a')?.getAttribute('href') || '').split(/[?#]/)[0].split('/').filter(Boolean).pop() || ''];
 
-export function goluSettings({ navigate, openConsultant, ask }: { navigate: Goto; openConsultant: () => void; ask: (data: AskData) => Promise<Answer> }) {
-  const quiz = { text: 'Take the 1-minute quiz', run: openConsultant };
+const OUR_SITE = ['goalsfloors.com'];
+
+// Articles link to our own products and to other websites alike, so here the line names the place first.
+// Everything that is not a product gets the robot's default line: which page, or which other website, and if it is a new tab.
+const articleLink = (element: Element) => {
+  const link = element.closest('a');
+  const product = link && productOf(link);
+  if (!link || !product || !/\/products\//.test(link.pathname)) return null;
+  if (link.origin !== location.origin && !OUR_SITE.includes(link.hostname.replace(/^www\./, ''))) return null;
+  return `This takes you to our ${product[0]} page. ${product[1]}${link.target === '_blank' ? ' Opens in a new tab.' : ''}`;
+};
+
+/** A few questions of the page that is open now. Pressing one opens the chat with its answer. */
+const pageQuestions = () =>
+  pickQuestions(questionsFor(location.pathname), 6).map((id) => ({ text: ALL_FAQS[id].question, run: () => send('open', { faqId: id }) }));
+
+export function goluSettings({ navigate }: { navigate: (url: string) => void }) {
+  const quiz = { text: 'Take the 1-minute quiz', run: () => send('open', { quiz: true }) };
 
   return {
     avatar: 'robot',
     color: 'orange',
-    name: 'Golu',
+    name: 'goals-ai',
     lang: 'en',
     font: 'page',
     random: 'normal',
@@ -56,7 +60,14 @@ export function goluSettings({ navigate, openConsultant, ask }: { navigate: Goto
     sharp: 1.25, // picture sharpness, 1 to 2
     antialias: false, // true gives smoother edges
     navigate,
-    ai: ask, // typed questions go to the site's own /api/chat-ai
+    sameSite: OUR_SITE,
+    above: '.whatsapp-float-container', // its resting corner is right above the WhatsApp button
+    siteChat: {
+      open: (question?: string) => send('open', question ? { question } : {}),
+      close: () => send('close'),
+      seat: SEAT, // while the chat is open the robot sits in its header
+    },
+    questions: { list: pageQuestions, first: 22, every: 60, most: 5 }, // offers a question of this page now and then
     site: { name: 'Goals Floors' },
 
     rules: [
@@ -64,9 +75,10 @@ export function goluSettings({ navigate, openConsultant, ask }: { navigate: Goto
       { when: 'page', url: '/products/*', once: 'visit', wait: 1, say: 'Want to know if this suits your room? Ask me.', play: 'curious' },
       { when: 'page', url: '/sample-kit', once: 'visit', say: 'Ten real pieces to touch at home. Scroll on, I will wait.', play: 'happy' },
       { when: 'page', url: '/compare', once: 'visit', say: 'Pick two materials and I will watch who wins.', play: 'think' },
-      { when: 'load', say: ["Hi! I'm Golu. What are we making over, a floor or a wall?", "Hello! I'm Golu. Tell me the room and I'll find the right surface."], play: 'wave', buttons: [{ text: 'Show me around', tour: true }, quiz, { text: 'Help me choose', choose: true }] },
+      { when: 'load', say: ["Hi! I'm goals-ai. What are we making over, a floor or a wall?", "Hello! I'm goals-ai. Press me and ask about any floor or wall."], play: 'wave', buttons: [{ text: 'Show me around', tour: true }, quiz] },
 
       // --- cursor on a link or button ---
+      { when: 'hover', url: '/blogs/*', on: 'main a[href*="/products/"]', say: articleLink, play: 'point' },
       { when: 'hover', on: 'a[href^="/products/"]', say: (link: Element) => productOf(link)?.[1] || 'See this product.', play: 'happy' },
       { when: 'hover', on: 'a[href*="category=wall-panels"]', say: 'All indoor wall panels and louvers.', play: 'point' },
       { when: 'hover', on: 'a[href*="category=outdoors"]', say: 'Grass, louvers and decking for outside.', play: 'point' },
@@ -95,17 +107,6 @@ export function goluSettings({ navigate, openConsultant, ask }: { navigate: Goto
       { when: 'time', after: 40, once: 'visit', say: 'Not sure what suits your space? A short quiz finds it.', play: 'curious', buttons: [quiz, { text: 'Later', play: 'nod' }] },
       { when: 'bottom', say: 'That is the whole page. Shall I show you something else?', play: 'proud', buttons: [{ text: 'All products', go: '/products' }, { text: 'Get a quote', go: 'contact' }] },
 
-      // --- questions with a fixed answer. These come before the AI ---
-      { when: 'ask', words: 'quiz discount offer vip coupon match', say: 'The product match quiz is in our consultant chat. Shall I open it?', buttons: [quiz] },
-      { when: 'ask', words: 'delivery deliver fast express hours shipping kitne din kab', say: 'Standard stock comes with 2-hour express delivery within Gurugram and Delhi. Custom or very large orders can take 3 to 5 business days.', go: 'contact', play: 'proud' },
-      { when: 'ask', words: 'install installation fitting fitter labour lagana', say: 'Yes, our in-house certified team can install it. You can also buy only the material.', go: 'contact' },
-      { when: 'ask', words: 'old tiles existing marble break breaking over tile todna purani', say: 'Yes. Laminate flooring clicks together over flat, dry tiles, marble or concrete, with a foam sheet below. Nothing needs breaking.', go: 'laminate-flooring', play: 'happy' },
-      { when: 'ask', words: 'waterproof water kitchen bathroom basement damp wet paani', say: 'For kitchens, basements and damp rooms go for SPC flooring, it is 100% waterproof. Laminate is for bedrooms and living rooms.', go: 'spc-flooring' },
-      { when: 'ask', words: 'price laminate wooden spc flooring rate cost daam kitna', say: 'Laminate flooring: Classic series ₹90 per sq.ft. and Majestic ₹129 per sq.ft. SPC flooring starts at ₹180 per sq.ft. For the rest, ask for a quote.', go: 'laminate-flooring' },
-      { when: 'ask', words: 'warranty guarantee years saal', say: 'It depends on the product, and laminate runs 10 to 15 years by grade. Please confirm the written warranty for your product with the team.', go: 'contact' },
-      { when: 'ask', words: 'showroom address where visit timing hours open kahan pata time', say: 'H-36/27A, H-Block, Sikanderpur, DLF Phase-1, Gurugram 122002. Monday to Friday 9 AM to 9 PM, Saturday and Sunday 10 AM to 8 PM.', go: 'visit' },
-      { when: 'ask', words: 'phone number call whatsapp email contact', say: 'Call or WhatsApp +91 72176 44573, or write to support@goalsfloors.com.', go: 'contact' },
-      { when: 'ask', words: 'free site visit measurement consultation measure naap', say: 'Yes, you can book a free site visit in Gurugram and Delhi NCR from the contact page.', go: 'contact', play: 'happy' },
     ],
 
     starters: ['Which floor for a kitchen?', 'How fast is delivery?', 'Can it go over old tiles?'],
@@ -126,46 +127,22 @@ export function goluSettings({ navigate, openConsultant, ask }: { navigate: Goto
       { id: 'all', title: 'All products', url: '/products', words: 'products range all everything sab catalogue' },
       { id: 'compare', title: 'Compare', url: '/compare', words: 'compare comparison versus vs difference better antar', say: 'Pick two materials here and it compares them for you.' },
       { id: 'kit', title: 'Sample Kit', url: '/sample-kit', words: 'sample kit samples swatch namuna touch', say: '10 real production cuts for ₹499. Terms apply.' },
+      { id: 'home', title: 'Home', url: '/', words: 'home start main' },
+      { id: 'blogs', title: 'Blog', url: '/blogs', words: 'blog article guide tips' },
+      { id: 'dealers', title: 'Find a Dealer', url: '/dealers', words: 'dealers near shop city' },
+      { id: 'multiverse', title: 'Goals Multiverse', url: '/multiverse', words: 'multiverse' },
+      { id: 'terms', title: 'Terms', url: '/terms', words: 'terms return refund' },
+      { id: 'privacy', title: 'Privacy Policy', url: '/privacy', words: 'privacy data' },
       { id: 'dealer', title: 'Become a Dealer', url: '/dealer', words: 'dealer dealership distributor franchise margin wholesale', say: 'The dealer form is on this page, and I will check it with you.' },
       { id: 'catalogs', title: 'Catalogs', url: '/catalogs', words: 'catalog catalogs catalogue pdf brochure download' },
       { id: 'about', title: 'About us', url: '/about', words: 'about story founder company kaun' },
-      { id: 'contact', title: 'Quote form', url: '/contact', target: 'text:Request a Quote', words: 'contact quote enquiry form estimate consultation site visit book sampark', say: "Fill this in and I'll check it as you go." },
+      { id: 'contact', title: 'Contact', url: '/contact', target: 'text:Request a Quote', words: 'contact quote enquiry form estimate consultation site visit book sampark', say: "Fill this in and I'll check it as you go." },
       { id: 'visit', title: 'Showroom', url: '/contact', target: 'text:Visit Our Corporate Studio', words: 'showroom studio address location visit map pata dukaan kahan timing', say: 'H-36/27A, H-Block, Sikanderpur, DLF Phase-1.' },
     ],
 
-    choose: {
-      intro: 'Two quick questions, then one pick.',
-      questions: [
-        {
-          ask: 'What are we making over?',
-          options: [
-            { label: 'Bedroom or living room floor', score: { 'laminate-flooring': 9, 'herringbone-laminate-flooring': 8 }, why: 'Laminate feels warm and suits these rooms.' },
-            { label: 'Kitchen or basement floor', end: true, score: { 'spc-flooring': 20 }, why: 'It is waterproof, so spills and damp are fine.' },
-            { label: 'An inside wall', score: { 'wall-panels': 9, 'cobra-pu-stone': 8, 'tokyo-charcoal-moulding': 8 } },
-            { label: 'Outside', score: { 'wpc-decking': 9, 'artificial-grass': 8, 'wpc-exterior-louvers': 8 } },
-            { label: 'A ceiling or partition', score: { 'wpc-baffle-ceiling': 9, 'wpc-timber-tubes': 8 } },
-          ],
-        },
-        {
-          ask: 'And the look?',
-          options: [
-            { label: 'Straight wood lines', score: { 'laminate-flooring': 2, 'wall-panels': 2, 'wpc-decking': 2, 'wpc-baffle-ceiling': 2 }, why: 'You get neat, straight lines.' },
-            { label: 'Zigzag pattern', score: { 'herringbone-laminate-flooring': 5 }, why: 'Herringbone is the classic zigzag.' },
-            { label: 'Rough stone', score: { 'cobra-pu-stone': 5 }, why: 'It gives the look of rough stone.' },
-            { label: 'Frames and borders', score: { 'tokyo-charcoal-moulding': 5 }, why: 'Mouldings draw frames and borders.' },
-            { label: 'Green', score: { 'artificial-grass': 5 }, why: 'It stays green in all weather.' },
-            { label: 'Open slats', score: { 'wpc-exterior-louvers': 4, 'wpc-timber-tubes': 4 }, why: 'Slats keep it open and light.' },
-          ],
-        },
-      ],
-      results: Object.fromEntries(Object.entries(PRODUCTS).map(([id, [title, line]]) => [id, { title, page: id, but: line }])),
-    },
-
     text: {
-      who: "I'm Golu, the robot on Goals Floors. I show the way, check your form and help you pick.",
-      chatHello: "Name the room and I'll take you to the right product, or help you pick one.",
-      result: 'My pick for you: {title}',
-      unknown: "I'm not sure about that one, so I won't guess. The team can tell you on WhatsApp or by phone.",
+      open: 'chat',
+      popular: 'People often ask this on this page:',
     },
   };
 }
