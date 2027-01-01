@@ -4,6 +4,7 @@
  * goals-ai:open   -> the chat. Opens the window, and asks or answers something if given
  * goals-ai:close  -> the chat
  * goals-ai:tour   -> the robot. Starts the tour
+ * goals-ai:answered -> the chat. The robot answered a prewritten question itself, so the chat keeps it too
  * goals-ai:state  -> the robot. What the chat is doing, so the robot can react
  */
 export interface OpenChat {
@@ -17,6 +18,7 @@ interface Events {
   open: OpenChat;
   close: undefined;
   tour: undefined;
+  answered: { faqId: string };
   state: ChatState;
 }
 

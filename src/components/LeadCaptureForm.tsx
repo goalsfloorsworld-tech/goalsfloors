@@ -171,43 +171,43 @@ export default function LeadCaptureForm({ productName, onClose }: LeadCaptureFor
   };
 
   const getInputClass = (value: string, isReadOnly: boolean = false) => {
-    const baseClass = "w-full pl-11 pr-4 py-3 border text-sm transition-all rounded-sm outline-none text-white";
+    const baseClass = "w-full pl-11 pr-4 py-3 border text-sm transition-all rounded-xl outline-none text-[var(--ga-ink)] placeholder:text-[#877c8b]";
     if (isReadOnly) {
-      return `${baseClass} bg-gray-800 border-gray-700 cursor-not-allowed opacity-70`;
+      return `${baseClass} bg-[var(--ga-soft)] border-[var(--ga-line)] cursor-not-allowed opacity-80`;
     }
     if (value && value.trim() !== "") {
-      return `${baseClass} bg-slate-800/80 border-amber-500/50 focus:border-amber-500`;
+      return `${baseClass} bg-white border-[var(--ga-main)]/50 focus:border-[var(--ga-main)]`;
     }
-    return `${baseClass} bg-slate-900 border-slate-700 focus:border-amber-500`;
+    return `${baseClass} bg-white border-[#d9cfd9] focus:border-[var(--ga-main)]`;
   };
 
   if (isSubmitted) {
     return (
-      <div className="h-full flex flex-col items-center justify-center text-center p-6 bg-slate-950">
+      <div className="h-full flex flex-col items-center justify-center text-center p-6 bg-white">
         <div className="mx-auto w-24 h-24 mb-6 relative">
-          <div className="absolute inset-0 bg-amber-900/40 rounded-full animate-ping"></div>
-          <div className="relative z-10 w-full h-full bg-slate-900 border border-amber-700 rounded-full flex items-center justify-center shadow-xl">
-            <CheckCircle2 className="w-12 h-12 text-amber-500" />
+          <div className="absolute inset-0 bg-[var(--ga-tint)] rounded-full animate-ping"></div>
+          <div className="relative z-10 w-full h-full bg-white border border-[var(--ga-main)]/40 rounded-full flex items-center justify-center">
+            <CheckCircle2 className="w-12 h-12 text-[var(--ga-main)]" />
           </div>
         </div>
         {submittedAsExpired ? (
           <>
-            <h3 className="text-2xl font-black text-white mb-3">Request Received</h3>
-            <p className="text-slate-400 text-sm mb-6 leading-relaxed">
+            <h3 className="text-2xl font-bold text-[var(--ga-ink)] mb-3">Request Received</h3>
+            <p className="text-[var(--ga-muted)] text-sm mb-6 leading-relaxed">
               Our expert consultant will contact you within 24 hours regarding your project.
             </p>
           </>
         ) : (
           <>
-            <h3 className="text-2xl font-black text-white mb-3">VIP Access Granted</h3>
-            <p className="text-slate-400 text-sm mb-6 leading-relaxed">
+            <h3 className="text-2xl font-bold text-[var(--ga-ink)] mb-3">VIP Access Granted</h3>
+            <p className="text-[var(--ga-muted)] text-sm mb-6 leading-relaxed">
               Your 30% discount code is secured. Our expert consultant will call you within 24 hours regarding {productName}.
             </p>
           </>
         )}
         <button
           onClick={onClose}
-          className="w-full bg-amber-600 hover:bg-amber-500 text-white font-bold py-3 rounded-md transition-colors"
+          className="w-full bg-[var(--ga-main)] hover:brightness-110 text-white font-bold py-3 rounded-full transition"
         >
           Return to Chat
         </button>
@@ -217,27 +217,24 @@ export default function LeadCaptureForm({ productName, onClose }: LeadCaptureFor
 
   return (
     <div 
-      className="h-full flex flex-col bg-slate-950 relative overflow-y-auto overflow-x-hidden scrollbar-hide overscroll-contain"
+      className="h-full flex flex-col bg-white relative overflow-y-auto overflow-x-hidden overscroll-contain [scrollbar-width:thin]"
       data-lenis-prevent="true"
     >
-      {/* Background elements matching the VisualQuizFunnel */}
-      <div className="absolute top-0 left-0 w-full h-64 bg-gradient-to-b from-amber-600/10 to-transparent pointer-events-none" />
-      
       <div className="flex-1 px-5 py-6 z-10">
         <div className="text-center mb-6">
-          <h2 className="text-2xl font-black text-white tracking-tight mb-2">Claim Your Offer</h2>
-          <p className="text-slate-400 text-sm">Fill in your details to secure your 30% VIP discount for {productName}.</p>
+          <h2 className="text-2xl font-bold text-[var(--ga-ink)] tracking-tight mb-2">Claim Your Offer</h2>
+          <p className="text-[var(--ga-muted)] text-sm">Fill in your details to secure your 30% VIP discount for {productName}.</p>
         </div>
 
         {/* Fake Secure Coupon Box */}
         <div className="mb-6 space-y-1">
           {isInitializing ? (
-            <div className="bg-slate-800/50 border border-slate-700 p-4 rounded-lg flex justify-center items-center h-[76px] animate-pulse">
-              <span className="text-slate-500 text-xs font-mono">Generating secure environment...</span>
+            <div className="bg-[var(--ga-soft)] border border-[var(--ga-line)] p-4 rounded-lg flex justify-center items-center h-[76px] animate-pulse">
+              <span className="text-[var(--ga-muted)] text-xs font-mono">Generating secure environment...</span>
             </div>
           ) : (
             <>
-              <div className={`select-none pointer-events-none overflow-hidden whitespace-nowrap text-ellipsis bg-slate-900 border p-2.5 rounded-lg flex justify-center items-center gap-2 shadow-inner transition-colors ${isExpired ? 'border-red-500 text-red-400' : 'border-green-500/50 text-green-400'}`}>
+              <div className={`select-none pointer-events-none overflow-hidden whitespace-nowrap text-ellipsis bg-white border border-dashed p-2.5 rounded-xl flex justify-center items-center gap-2 transition-colors ${isExpired ? 'border-red-400 text-red-700' : 'border-green-600/60 text-green-700'}`}>
                 <Lock className="w-4 h-4 shrink-0" />
                 <span className="font-mono text-sm tracking-wider font-bold">
                   {couponCode.slice(0, -4)}
@@ -246,15 +243,15 @@ export default function LeadCaptureForm({ productName, onClose }: LeadCaptureFor
               </div>
               <div className="flex flex-col items-center justify-center gap-1 text-center">
                 {isExpired ? (
-                  <p className="text-[10px] text-red-400 flex items-center justify-center gap-1 leading-relaxed">
+                  <p className="text-xs text-red-700 flex items-center justify-center gap-1 leading-relaxed">
                     Offer Expired. New code will generate after 24 hours, but you can still fill the form without the 30% VIP discount.
                   </p>
                 ) : (
                   <>
-                    <p className="text-[10px] text-green-500/70 flex items-center justify-center gap-1">
+                    <p className="text-xs text-green-700 flex items-center justify-center gap-1">
                       <ShieldCheck className="w-3 h-3" /> Unique secure code auto-applied to your session.
                     </p>
-                    <p className="text-[11px] font-bold text-amber-500 animate-pulse mt-1">
+                    <p className="text-xs font-bold text-[var(--ga-main)] animate-pulse mt-1">
                       Code expires in {Math.floor(timeLeft / 60)}:{(timeLeft % 60).toString().padStart(2, '0')}
                     </p>
                   </>
@@ -265,17 +262,17 @@ export default function LeadCaptureForm({ productName, onClose }: LeadCaptureFor
         </div>
 
         {error && (
-          <div className="mb-4 p-3 bg-red-900/30 border border-red-800 text-red-400 text-xs rounded-sm text-center">
+          <div className="mb-4 p-3 bg-red-50 border border-red-300 text-red-700 text-sm rounded-xl text-center">
             {error}
           </div>
         )}
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="space-y-1.5">
-            <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Full Name <span className="text-amber-500">*</span></label>
+            <label className="text-[13px] font-semibold text-[var(--ga-ink)]">Full Name <span className="text-[var(--ga-main)]">*</span></label>
             <div className="relative">
               <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
-                <User className="h-4 w-4 text-slate-500" />
+                <User className="h-4 w-4 text-[var(--ga-muted)]" />
               </div>
               <input 
                 name="name" 
@@ -291,10 +288,10 @@ export default function LeadCaptureForm({ productName, onClose }: LeadCaptureFor
           </div>
 
           <div className="space-y-1.5">
-            <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Phone Number <span className="text-amber-500">*</span></label>
+            <label className="text-[13px] font-semibold text-[var(--ga-ink)]">Phone Number <span className="text-[var(--ga-main)]">*</span></label>
             <div className="relative">
               <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
-                <Phone className="h-4 w-4 text-slate-500" />
+                <Phone className="h-4 w-4 text-[var(--ga-muted)]" />
               </div>
               <input 
                 name="phone" 
@@ -309,13 +306,13 @@ export default function LeadCaptureForm({ productName, onClose }: LeadCaptureFor
           </div>
 
           <div className="space-y-1.5">
-            <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest flex justify-between">
+            <label className="text-[13px] font-semibold text-[var(--ga-ink)] flex justify-between">
               <span>Email Address</span>
-              <span className="text-slate-600 font-normal normal-case">(Optional)</span>
+              <span className="text-[var(--ga-muted)] font-normal">(Optional)</span>
             </label>
             <div className="relative">
               <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
-                <Mail className="h-4 w-4 text-slate-500" />
+                <Mail className="h-4 w-4 text-[var(--ga-muted)]" />
               </div>
               <input 
                 name="email" 
@@ -329,13 +326,13 @@ export default function LeadCaptureForm({ productName, onClose }: LeadCaptureFor
           </div>
 
           <div className="space-y-1.5">
-            <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest flex justify-between">
+            <label className="text-[13px] font-semibold text-[var(--ga-ink)] flex justify-between">
               <span>Project Address</span>
-              <span className="text-slate-600 font-normal normal-case">(Optional)</span>
+              <span className="text-[var(--ga-muted)] font-normal">(Optional)</span>
             </label>
             <div className="relative">
               <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
-                <MapPin className="h-4 w-4 text-slate-500" />
+                <MapPin className="h-4 w-4 text-[var(--ga-muted)]" />
               </div>
               <input 
                 name="address" 
@@ -351,7 +348,7 @@ export default function LeadCaptureForm({ productName, onClose }: LeadCaptureFor
           <button 
             type="submit" 
             disabled={isSubmitting} 
-            className={`w-full text-white font-bold text-sm uppercase tracking-widest py-3.5 mt-2 rounded-md transition-all flex items-center justify-center gap-2 disabled:bg-slate-700 disabled:text-slate-400 ${isExpired ? 'bg-slate-800 hover:bg-slate-700 border border-slate-600' : 'bg-amber-600 hover:bg-amber-500'}`}
+            className={`w-full text-white font-bold text-[15px] py-3.5 mt-2 rounded-full transition-all flex items-center justify-center gap-2 disabled:opacity-50 ${isExpired ? 'bg-[var(--ga-muted)] hover:brightness-110' : 'bg-[var(--ga-main)] hover:brightness-110'}`}
           >
             {isSubmitting ? "Submitting..." : isExpired ? "Submit Details" : "Claim 30% Off"}
             {!isSubmitting && <ArrowRight className="w-4 h-4" />}

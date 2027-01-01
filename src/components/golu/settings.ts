@@ -3,10 +3,10 @@
  *
  * Read `rules` as "when this happens, say this and play that". The first rule that fits is used.
  * No rule for something? The robot falls back to its own default line.
- * Questions and answers are not here: they are in src/lib/chat and show in the site's own chat window.
+ * Questions and answers are not here: they are in src/lib/chat. The chat window and the robot's bubble both use them.
  */
 import { SEAT, send } from '@/components/goals-ai/bridge';
-import { ALL_FAQS, pickQuestions, questionsFor } from '@/lib/chat/pageQuestions';
+import { ALL_FAQS, pickQuestions, questionsFor, thinkingTime } from '@/lib/chat/pageQuestions';
 
 // product page -> [name, one line, words people use for it]
 const PRODUCTS: Record<string, [string, string, string]> = {
@@ -48,9 +48,24 @@ const articleLink = (element: Element) => {
   return article ? `This takes you to our article on ${readable(article)}.${tab}` : null;
 };
 
-/** A few questions of the page that is open now. Pressing one opens the chat with its answer. */
-const pageQuestions = () =>
-  pickQuestions(questionsFor(location.pathname), 6).map((id) => ({ text: ALL_FAQS[id].question, run: () => send('open', { faqId: id }) }));
+// The answers are prewritten (src/lib/chat), so the robot gives them in its own bubble and the chat stays closed.
+// The chat is told about each one: it keeps it in the conversation and does not suggest it again.
+const answered = new Set<string>();
+interface Offer { text: string; answer: string; wait: number; done: () => void; more: () => Offer[] }
+const offer = (id: string): Offer => ({
+  text: ALL_FAQS[id].question,
+  answer: ALL_FAQS[id].answer,
+  wait: thinkingTime(ALL_FAQS[id].answer),
+  done: () => {
+    answered.add(id);
+    send('answered', { faqId: id });
+  },
+  more: () => pageQuestions(1, [id]),
+});
+
+/** A few questions of the page that is open now. */
+const pageQuestions = (count = 6, skip: string[] = []) =>
+  pickQuestions(questionsFor(location.pathname), count, [...answered, ...skip]).map(offer);
 
 export function goluSettings({ navigate }: { navigate: (url: string) => void }) {
   const quiz = { text: 'Take the 1-minute quiz', run: () => send('open', { quiz: true }) };
@@ -76,7 +91,7 @@ export function goluSettings({ navigate }: { navigate: (url: string) => void }) 
       seat: SEAT, // while the chat is open the robot sits in its header
       size: 1.9, // how big it is there, next to the seat
     },
-    questions: { list: pageQuestions, first: 22, every: 60, most: 5 }, // offers a question of this page now and then
+    questions: { list: () => pageQuestions(), first: 22, every: 60, most: 5 }, // offers a question of this page now and then
     site: { name: 'Goals Floors' },
 
     rules: [

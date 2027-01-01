@@ -103,13 +103,13 @@ type HistoryEntry = {
   resultData?: ResultData;
 };
 
-// --- DYNAMIC DARK-MODE COLORS ---
+// --- ONE COLOR PER OPTION ---
 const premiumColors = [
-  { base: 'border-blue-500/50 text-blue-400 hover:bg-blue-500/10', activeBg: 'bg-blue-500 text-white border-blue-500', hex: '#3b82f6' },
-  { base: 'border-emerald-500/50 text-emerald-400 hover:bg-emerald-500/10', activeBg: 'bg-emerald-500 text-white border-emerald-500', hex: '#10b981' },
-  { base: 'border-violet-500/50 text-violet-400 hover:bg-violet-500/10', activeBg: 'bg-violet-500 text-white border-violet-500', hex: '#8b5cf6' },
-  { base: 'border-amber-500/50 text-amber-400 hover:bg-amber-500/10', activeBg: 'bg-amber-500 text-white border-amber-500', hex: '#f59e0b' },
-  { base: 'border-rose-500/50 text-rose-400 hover:bg-rose-500/10', activeBg: 'bg-rose-500 text-white border-rose-500', hex: '#f43f5e' }
+  { base: 'border-blue-600/50 text-blue-700 hover:bg-blue-50', activeBg: 'bg-blue-700 text-white border-blue-700', hex: '#3b82f6' },
+  { base: 'border-emerald-600/50 text-emerald-700 hover:bg-emerald-50', activeBg: 'bg-emerald-700 text-white border-emerald-700', hex: '#10b981' },
+  { base: 'border-violet-600/50 text-violet-700 hover:bg-violet-50', activeBg: 'bg-violet-700 text-white border-violet-700', hex: '#8b5cf6' },
+  { base: 'border-amber-600/50 text-amber-700 hover:bg-amber-50', activeBg: 'bg-amber-700 text-white border-amber-700', hex: '#f59e0b' },
+  { base: 'border-rose-600/50 text-rose-700 hover:bg-rose-50', activeBg: 'bg-rose-700 text-white border-rose-700', hex: '#f43f5e' }
 ];
 
 export default function VisualQuizFunnel({ onQuizComplete }: { onQuizComplete?: (path: string[], result: ResultData) => void }) {
@@ -210,7 +210,7 @@ export default function VisualQuizFunnel({ onQuizComplete }: { onQuizComplete?: 
 
             {/* Question Text Overlay */}
             <div className={`${index > 0 ? 'h-[50px]' : 'mb-3 mt-2'} w-full flex items-center justify-center pointer-events-none relative z-10`}>
-              <p className="text-[12px] font-medium text-white text-center px-3 py-1 bg-slate-950/10 rounded-lg shadow-sm border border-white/10 backdrop-blur-sm">
+              <p className="text-sm font-semibold text-[var(--ga-ink)] text-center px-3 py-1 bg-[var(--ga-soft)] rounded-full">
                 {node.question}
               </p>
             </div>
@@ -235,7 +235,7 @@ export default function VisualQuizFunnel({ onQuizComplete }: { onQuizComplete?: 
                       }
                       ${isSelected 
                         ? `max-w-[180px] ${color.activeBg} shadow-lg` 
-                        : `max-w-none bg-slate-950/80 backdrop-blur-sm ${color.base}`
+                        : `max-w-none bg-white ${color.base}`
                       }
                     `}
                     style={isSelected ? { boxShadow: `0 4px 20px -2px ${color.hex}40` } : {}}

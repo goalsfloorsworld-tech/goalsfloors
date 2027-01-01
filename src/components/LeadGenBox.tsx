@@ -37,17 +37,17 @@ export default function LeadGenBox({ onClick, isLatestBanner = true }: { onClick
     return (
       <button 
         onClick={onClick}
-        className={`w-full max-w-[85%] bg-slate-900 border border-slate-700/50 rounded-2xl p-4 mt-2 shadow-lg relative overflow-hidden cursor-pointer hover:border-slate-500 transition-colors group text-left ${!isLatestBanner ? 'opacity-50 grayscale pointer-events-none' : ''}`}
+        className={`w-full max-w-[88%] bg-white border border-[var(--ga-line)] rounded-2xl p-4 relative overflow-hidden cursor-pointer hover:border-[var(--ga-muted)] transition-colors group text-left ${!isLatestBanner ? 'opacity-50 grayscale pointer-events-none' : ''}`}
       >
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Clock className="w-5 h-5 text-slate-500 group-hover:scale-110 transition-transform" />
+            <Clock className="w-5 h-5 text-[var(--ga-muted)] group-hover:scale-110 transition-transform" />
             <div className="flex flex-col">
-               <h4 className="text-xs font-bold text-slate-400">VIP Offer Expired</h4>
-               <p className="text-[10px] text-slate-500">Next code in {hours}:{minutes.toString().padStart(2, '0')}:{seconds.toString().padStart(2, '0')}</p>
+               <h4 className="text-sm font-semibold text-[var(--ga-ink)]">VIP Offer Expired</h4>
+               <p className="text-[13px] text-[var(--ga-muted)]">Next code in {hours}:{minutes.toString().padStart(2, '0')}:{seconds.toString().padStart(2, '0')}</p>
             </div>
           </div>
-          <ChevronRight className="w-4 h-4 text-slate-600 group-hover:translate-x-1 transition-transform" />
+          <ChevronRight className="w-4 h-4 text-[var(--ga-muted)] group-hover:translate-x-1 transition-transform" />
         </div>
       </button>
     );
@@ -56,15 +56,14 @@ export default function LeadGenBox({ onClick, isLatestBanner = true }: { onClick
   return (
     <button 
       onClick={onClick}
-      className={`w-full max-w-[85%] bg-slate-900 border border-amber-500/30 rounded-2xl p-4 mt-2 shadow-lg relative overflow-hidden cursor-pointer hover:border-amber-500 transition-colors group text-left ${!isLatestBanner ? 'opacity-50 grayscale pointer-events-none' : ''}`}
+      className={`w-full max-w-[88%] bg-[var(--ga-tint)] border border-[var(--ga-main)]/30 rounded-2xl p-4 relative overflow-hidden cursor-pointer hover:border-[var(--ga-main)] transition-colors group text-left ${!isLatestBanner ? 'opacity-50 grayscale pointer-events-none' : ''}`}
     >
-      <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-amber-500 to-transparent opacity-50" />
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <Gift className="w-5 h-5 text-amber-400 group-hover:scale-110 transition-transform" />
-          <h4 className="text-xs font-bold text-white">Claim Your 30% Off & VIP Consultation</h4>
+          <Gift className="w-5 h-5 text-[var(--ga-main)] group-hover:scale-110 transition-transform" />
+          <h4 className="text-sm font-semibold text-[var(--ga-ink)]">Claim Your 30% Off & VIP Consultation</h4>
         </div>
-        <ChevronRight className="w-4 h-4 text-amber-500 group-hover:translate-x-1 transition-transform" />
+        <ChevronRight className="w-4 h-4 text-[var(--ga-main)] group-hover:translate-x-1 transition-transform" />
       </div>
     </button>
   );

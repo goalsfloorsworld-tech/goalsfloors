@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import Link from 'next/link';
 import { ArrowUpRight, ExternalLink } from 'lucide-react';
 
-const LINK = 'inline-flex items-center gap-0.5 text-amber-400 hover:text-amber-300 font-semibold underline underline-offset-4 decoration-amber-500/50 hover:decoration-amber-400 transition-colors';
+const LINK = 'inline-flex items-center gap-0.5 text-[var(--ga-main)] font-semibold underline underline-offset-[3px] hover:no-underline';
 
 // A link to this website opens here. Any other website opens in a new tab and has its own icon.
 function ChatLink({ url, children }: { url: string; children: ReactNode }) {
@@ -29,7 +29,7 @@ function ChatLink({ url, children }: { url: string; children: ReactNode }) {
 const inline = (line: string) =>
   line.split(/(\*\*.*?\*\*|\[[^\]]*\]\s*\([^)]*\))/g).map((chunk, i) => {
     if (chunk.startsWith('**') && chunk.endsWith('**') && chunk.length > 4) {
-      return <strong key={i} className="text-white font-bold">{chunk.slice(2, -2)}</strong>;
+      return <strong key={i} className="font-bold">{chunk.slice(2, -2)}</strong>;
     }
     const link = chunk.match(/^\[([^\]]*)\]\s*\(([^)]*)\)$/);
     return link ? <ChatLink key={i} url={link[2]}>{link[1]}</ChatLink> : <span key={i}>{chunk}</span>;
@@ -44,7 +44,7 @@ export default function MessageText({ text }: { text: string }) {
         if (!item) return <div key={i} className={line.trim() ? 'mb-1 last:mb-0' : 'h-2'}>{inline(line)}</div>;
         return (
           <div key={i} className="mb-1 last:mb-0 flex gap-2">
-            <span className="text-amber-500 shrink-0 tabular-nums">{item[1] ? `${item[1]}.` : '•'}</span>
+            <span className="shrink-0 tabular-nums">{item[1] ? `${item[1]}.` : '•'}</span>
             <div className="min-w-0">{inline(item[2])}</div>
           </div>
         );

@@ -1,10 +1,10 @@
 "use client";
 
-import { useState, useRef, useEffect, useCallback, useMemo } from "react";
+import { useState, useRef, useEffect, useCallback, useMemo, type CSSProperties } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { User, RotateCcw, Send, Sparkles, X, ArrowLeft, Compass, Target, Shuffle } from "lucide-react";
+import { RotateCcw, Send, Sparkles, X, ArrowLeft } from "lucide-react";
 import knowledgeBase from "../../goalsfloors-ai/KNOWLEDGE_BASE.json";
 import VisualQuizFunnel from "./VisualQuizFunnel";
 import LeadGenBox from "./LeadGenBox";
@@ -13,9 +13,22 @@ import MessageText from "./goals-ai/MessageText";
 import RobotControls from "./goals-ai/RobotControls";
 import { listen, send } from "./goals-ai/bridge";
 import { processSSEStream } from '@/lib/chat/chatUtils';
-import { ALL_FAQS, closestQuestion, pickQuestions, productIn, questionsFor } from '@/lib/chat/pageQuestions';
+import { ALL_FAQS, closestQuestion, pickQuestions, productIn, questionsFor, thinkingTime } from '@/lib/chat/pageQuestions';
 
-const ICON_BUTTON = "w-9 h-9 flex items-center justify-center rounded-full text-slate-400 hover:text-white hover:bg-white/10 transition-colors";
+// The look of the chat window. The quiz, the offer form and the offer card inside it use these too
+const LOOK = {
+  '--ga-main': '#b84a00', // header, your own words, main buttons
+  '--ga-tint': '#f6e7de', // soft buttons
+  '--ga-soft': '#f4f0f3', // its words
+  '--ga-ink': '#211a26',
+  '--ga-muted': '#6d6272',
+  '--ga-line': '#eae3ea',
+} as CSSProperties;
+const ICON_BUTTON = "w-10 h-10 md:w-11 md:h-11 flex items-center justify-center rounded-full text-white hover:bg-white/20 transition-colors focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-white";
+const FOCUS = "focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[var(--ga-main)]";
+const CHIP = `min-h-9 px-[13px] py-1.5 rounded-[18px] bg-[var(--ga-tint)] text-[var(--ga-ink)] text-sm leading-snug font-semibold text-left cursor-pointer transition-colors hover:bg-[var(--ga-main)] hover:text-white ${FOCUS}`;
+const CHIP_MAIN = `min-h-9 px-[13px] py-1.5 rounded-[18px] bg-[var(--ga-main)] text-white text-sm leading-snug font-semibold text-left cursor-pointer transition hover:brightness-110 ${FOCUS}`;
+const SMALL_TITLE = "text-[13px] text-[var(--ga-muted)]";
 
 // Types
 interface Message {
@@ -32,9 +45,11 @@ const tooltipHooks = [
   "Need design ideas for your space? 🏢"
 ];
 
+const QUIZ_MARK = '[ACTION:TRIGGER_QUIZ]'; // where it stands in an answer, the quiz is offered
+
 const GREETING: Message = {
   role: "assistant",
-  content: "Hello! I'm goals-ai, your Goals Floors consultant. Ask me about a floor, a wall, a price or your whole project.\n\n[ACTION:TRIGGER_QUIZ]"
+  content: "Hello! I'm goals-ai, your Goals Floors consultant. Ask me about a floor, a wall, a price or your whole project.\n\n" + QUIZ_MARK
 };
 
 export default function GoalsAIWidget() {
@@ -76,9 +91,9 @@ export default function GoalsAIWidget() {
       count += 1;
       if (count >= words.length) finish();
       else updateLast({ content: words.slice(0, count).join(' ') });
-    }, 30);
+    }, 35);
     typing.current = { stop: finish };
-    send('state', { state: 'talking', seconds: Math.min(8, 1 + words.length * 0.03) });
+    send('state', { state: 'talking', seconds: Math.min(8, 1 + words.length * 0.035) });
   }, [updateLast]);
 
   // Dynamic Hooks based on Route
@@ -167,7 +182,7 @@ export default function GoalsAIWidget() {
     setTimeout(() => {
       setIsLoading(false);
       typeOut(faq.answer, [...unclicked, ...more].slice(0, 4));
-    }, 700);
+    }, thinkingTime(faq.answer));
   };
 
   // Follow new words, unless the reader has scrolled up. Also when the list gets shorter or taller
@@ -198,6 +213,13 @@ export default function GoalsAIWidget() {
         else if (detail?.question) fromOutside.current.ask(detail.question);
       }),
       listen('close', () => setIsOpen(false)),
+      // The robot answered this one in its own bubble. It stays readable here
+      listen('answered', ({ faqId }) => {
+        const faq = ALL_FAQS[faqId];
+        if (!faq) return;
+        setAskedQuestionIds((prev) => [...prev, faqId]);
+        setMessages((prev) => [...prev, { role: "user", content: faq.question }, { role: "assistant", content: faq.answer }]);
+      }),
     ];
     return () => {
       off.forEach((stop) => stop());
@@ -443,37 +465,32 @@ export default function GoalsAIWidget() {
             transition={{ type: "spring", damping: 25, stiffness: 200, mass: 0.5 }}
             role="dialog"
             aria-label="goals-ai chat"
+            style={LOOK}
             className="absolute bottom-[-8px] md:bottom-2 right-[-8px] md:right-0 w-[calc(100vw-16px)] md:w-[440px] lg:w-[480px] h-[calc(100dvh-76px)] md:h-[calc(100dvh-64px)] md:max-h-[820px] z-20 flex flex-col"
           >
-            <div
-              className="absolute inset-0 bg-slate-950/95 backdrop-blur-3xl border border-white/10 rounded-3xl shadow-[0_30px_100px_rgba(0,0,0,0.7)]"
-            />
-
-            <div className="relative z-10 flex-1 flex flex-col overflow-hidden rounded-3xl h-full">
+            <div className="flex-1 min-h-0 flex flex-col overflow-hidden rounded-[22px] bg-white text-[var(--ga-ink)] text-[15px] leading-[1.45] shadow-[0_14px_50px_rgba(33,20,40,0.28)] [color-scheme:light]">
               {/* Header */}
-              <div className="shrink-0 bg-gradient-to-r from-slate-900 to-slate-950 pl-3 pr-2 py-2.5 md:pl-4 md:pr-3 border-b border-white/10 flex items-center justify-between gap-2 shadow-md relative">
-                <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-amber-500 to-transparent opacity-60" />
-
-                <div className="flex items-center gap-3 relative z-10 min-w-0">
+              <div className="shrink-0 bg-[var(--ga-main)] text-white pl-3 pr-1.5 md:pl-4 md:pr-2 py-2 flex items-center justify-between gap-1">
+                <div className="flex items-center gap-3 min-w-0">
                   {/* The 3D robot sits here while the chat is open. Without it, its picture stays */}
                   <div data-goals-ai-seat className="group/seat w-16 h-14 shrink-0 relative">
-                    <div className="absolute inset-y-0.5 left-1 w-[52px] rounded-full border border-amber-500/40 overflow-hidden transition-opacity group-data-[saathi-here]/seat:opacity-0">
+                    <div className="absolute inset-y-0.5 left-1 w-[52px] rounded-full overflow-hidden transition-opacity group-data-[saathi-here]/seat:opacity-0">
                       <Image src="/images/goals-ai.jpg" alt="" fill sizes="52px" className="object-cover scale-125" />
                     </div>
                   </div>
                   <div className="min-w-0">
-                    <h3 className="text-white font-bold text-base leading-tight">goals-ai</h3>
-                    <p className="text-slate-400 text-xs leading-snug truncate">
+                    <h3 className="text-white font-bold text-[17px] leading-tight">goals-ai</h3>
+                    <p className="text-white/90 text-[13px] leading-snug truncate">
                       {isQuizMode ? "Product match quiz" : isOfferFormOpen ? "Your offer" : "Goals Floors consultant"}
                     </p>
                   </div>
                 </div>
-                <div className="flex items-center relative z-10 shrink-0">
+                <div className="flex items-center shrink-0">
                   {(isQuizMode || isOfferFormOpen) && (
                     <button
                       type="button"
                       onClick={() => { setIsQuizMode(false); setIsOfferFormOpen(false); }}
-                      className={`${ICON_BUTTON} text-amber-500`}
+                      className={ICON_BUTTON}
                       title="Back to chat"
                       aria-label="Back to chat"
                     >
@@ -494,7 +511,7 @@ export default function GoalsAIWidget() {
 
               {/* View Rendering Logic */}
               {isOfferFormOpen ? (
-                <div className="flex-1 overflow-hidden bg-slate-950">
+                <div className="flex-1 min-h-0 overflow-hidden">
                   <LeadCaptureForm
                     productName={messages.find(m => m.leadGenResult)?.leadGenResult?.productName || "Goals Floors Product"}
                     onClose={() => setIsOfferFormOpen(false)}
@@ -514,105 +531,52 @@ export default function GoalsAIWidget() {
                     role="log"
                     aria-live="polite"
                     aria-busy={isLoading}
-                    className="flex-1 overflow-y-auto min-h-0 p-3 md:p-5 space-y-4 scrollbar-hide overscroll-contain"
+                    className="flex-1 overflow-y-auto min-h-0 p-3.5 flex flex-col gap-[9px] overscroll-contain [scrollbar-width:thin]"
                     data-lenis-prevent="true"
                   >
                     {messages.map((msg, idx) => {
                       const lastLeadGenIndex = messages.reduce((lastIdx, m, i) => m.leadGenResult ? i : lastIdx, -1);
+                      const newest = idx === messages.length - 1;
+                      const related = msg.relatedQuestions?.filter((id) => ALL_FAQS[id] && !askedQuestionIds.includes(id)) || [];
                       return (
                         <div
                           key={idx}
-                          className={`flex flex-col ${msg.role === "user" ? "items-end" : "items-start"} gap-1`}
+                          className={`flex flex-col ${msg.role === "user" ? "items-end" : "items-start"} gap-[9px]`}
                         >
-                          {/* Icon above bubble */}
-                          <div className="flex items-center gap-2 px-1">
-                            {msg.role === "assistant" ? (
-                              <>
-                                <div className="w-5 h-5 rounded-full border border-amber-500/30 flex items-center justify-center shrink-0 overflow-hidden relative">
-                                  <Image src="/images/goals-ai.jpg" alt="" fill sizes="20px" className="object-cover" />
-                                </div>
-                                <span className="text-[11px] text-slate-500 font-medium">goals-ai</span>
-                              </>
-                            ) : (
-                              <>
-                                <span className="text-[11px] text-slate-500 font-medium text-right">You</span>
-                                <div className="w-5 h-5 rounded-full bg-slate-800 flex items-center justify-center shrink-0">
-                                  <User className="w-3 h-3 text-slate-400" />
-                                </div>
-                              </>
-                            )}
-                          </div>
-
+                          <span className="sr-only">{msg.role === "user" ? "You:" : "goals-ai:"}</span>
                           <div
-                            className={`max-w-[92%] md:max-w-[88%] px-3.5 py-2.5 text-[15px] md:text-sm leading-relaxed break-words ${msg.role === "user"
-                                ? "bg-amber-600 text-white rounded-2xl rounded-tr-sm shadow-md"
-                                : "bg-slate-800/60 text-slate-200 border border-white/5 rounded-2xl rounded-tl-sm"
-                              }`}
+                            className={`max-w-[88%] px-[13px] py-[9px] rounded-2xl break-words ${msg.role === "user" ? "bg-[var(--ga-main)] text-white rounded-ee-[5px]" : "bg-[var(--ga-soft)] rounded-es-[5px]"}`}
                           >
-                            {/* Parse Inline Quiz Trigger and Markdown */}
-                            {(() => {
-                              const cleanContent = msg.content;
-                              const parts = (isLoading && idx === messages.length - 1) ? [cleanContent] : cleanContent.split('[ACTION:TRIGGER_QUIZ]');
-                              return parts.map((part, pIdx, pArr) => (
-                                <div key={pIdx}>
-                                  <MessageText text={part.trim()} />
-
-                                  {pIdx < pArr.length - 1 && (
-                                    <div className={`mt-3 grid gap-2 ${idx !== messages.length - 1 ? 'opacity-50 grayscale pointer-events-none transition-all duration-500' : ''}`}>
-                                      <button type="button" onClick={() => setIsQuizMode(true)} className="w-full flex items-center justify-center gap-2 bg-amber-500 text-slate-900 text-sm font-bold py-2.5 rounded-xl hover:bg-amber-400 transition-colors">
-                                        <Target className="w-4 h-4" /> Take the product match quiz
-                                      </button>
-                                      {canTour && (
-                                        <button type="button" onClick={() => send('tour')} className="w-full flex items-center justify-center gap-2 border border-white/15 text-slate-200 text-sm font-semibold py-2.5 rounded-xl hover:bg-white/5 transition-colors">
-                                          <Compass className="w-4 h-4" /> Show me around the site
-                                        </button>
-                                      )}
-                                    </div>
-                                  )}
-                                </div>
-                              ));
-                            })()}
-
-                            {isLoading && idx === messages.length - 1 && msg.content === "" && (
-                              <span className="flex gap-1 items-center h-2.5">
-                                <motion.span animate={{ opacity: [0, 1, 0] }} transition={{ repeat: Infinity, duration: 1.5, delay: 0 }} className="w-1.5 h-1.5 bg-amber-500 rounded-full" />
-                                <motion.span animate={{ opacity: [0, 1, 0] }} transition={{ repeat: Infinity, duration: 1.5, delay: 0.2 }} className="w-1.5 h-1.5 bg-amber-500 rounded-full" />
-                                <motion.span animate={{ opacity: [0, 1, 0] }} transition={{ repeat: Infinity, duration: 1.5, delay: 0.4 }} className="w-1.5 h-1.5 bg-amber-500 rounded-full" />
+                            <MessageText text={msg.content.replaceAll(QUIZ_MARK, "").trim()} />
+                            {isLoading && newest && msg.content === "" && (
+                              <span className="flex gap-[5px] items-center h-[22px]" aria-label="goals-ai is thinking">
+                                {[0, 0.16, 0.32].map((delay) => (
+                                  <motion.span key={delay} animate={{ opacity: [0.25, 1, 0.25], y: [0, -3, 0] }} transition={{ repeat: Infinity, duration: 1.2, delay }} className="w-[7px] h-[7px] bg-[var(--ga-main)] rounded-full" />
+                                ))}
                               </span>
                             )}
-
-                            {/* Related Questions inside Bubble */}
-                            {(() => {
-                              const visibleRelatedQs = msg.relatedQuestions?.filter(qId => !askedQuestionIds.includes(qId)) || [];
-                              
-                              if (visibleRelatedQs.length === 0) return null;
-                              
-                              return (
-                                <div className="mt-3 pt-3 border-t border-white/10 flex flex-col gap-2">
-                                  <span className="text-xs text-slate-400 font-medium">Related questions</span>
-                                  {visibleRelatedQs.map((qId) => {
-                                    const relatedFaq = ALL_FAQS[qId];
-                                    if (!relatedFaq) return null;
-                                    return (
-                                      <button
-                                        key={qId}
-                                        type="button"
-                                        onClick={() => answerQuestion(qId)}
-                                        className="text-left text-[13px] text-amber-400 hover:text-amber-300 transition-colors py-1 flex items-start gap-1.5 cursor-pointer hover:underline"
-                                      >
-                                        <Sparkles className="w-3 h-3 shrink-0 mt-0.5" />
-                                        <span className="leading-tight">{relatedFaq.question}</span>
-                                      </button>
-                                    );
-                                  })}
-                                </div>
-                              );
-                            })()}
                           </div>
+
+                          {/* Quiz and tour, on the message that offers them */}
+                          {msg.content.includes(QUIZ_MARK) && !(isLoading && newest) && (
+                            <div className={`flex flex-wrap gap-1.5 ${newest ? "" : "opacity-45 pointer-events-none"}`} inert={!newest}>
+                              <button type="button" onClick={() => setIsQuizMode(true)} className={CHIP_MAIN}>Take the product match quiz</button>
+                              {canTour && <button type="button" onClick={() => send('tour')} className={CHIP}>Show me around the site</button>}
+                            </div>
+                          )}
+
+                          {related.length > 0 && (
+                            <div className="flex flex-col items-start gap-1.5">
+                              <span className={SMALL_TITLE}>Related questions</span>
+                              {related.map((qId) => (
+                                <button key={qId} type="button" onClick={() => answerQuestion(qId)} className={CHIP}>{ALL_FAQS[qId].question}</button>
+                              ))}
+                            </div>
+                          )}
 
                           {/* Lead Gen Box Integration */}
                           {msg.leadGenResult && !isLoading && (
-                            <div className="mt-1 w-full flex">
+                            <div className="w-full flex">
                               <LeadGenBox onClick={() => setIsOfferFormOpen(true)} isLatestBanner={idx === lastLeadGenIndex} />
                             </div>
                           )}
@@ -620,79 +584,54 @@ export default function GoalsAIWidget() {
                       )
                     })}
 
-
-                  </div>
-
-                  {/* Suggested Smart FAQs */}
-                  <AnimatePresence>
+                    {/* Questions of the page that is open now */}
                     {suggestedQIds.length > 0 && !isLoading && (
-                      <motion.div 
-                        initial={{ opacity: 0, y: 10, height: 0 }} 
-                        animate={{ opacity: 1, y: 0, height: 'auto' }} 
-                        exit={{ opacity: 0, y: 10, height: 0 }}
-                        className="shrink-0 px-3 md:px-4 pb-3 overflow-hidden"
-                      >
-                        <div className="flex items-center justify-between pb-1.5">
-                          <span className="text-xs text-slate-400 font-medium">Questions about this page</span>
-                          <button type="button" onClick={shuffleQuestions} className="text-xs text-slate-400 hover:text-amber-400 transition-colors flex items-center gap-1 py-1 cursor-pointer">
-                            <Shuffle className="w-3 h-3" /> More
-                          </button>
-                        </div>
-                        <div className="flex flex-col items-start gap-1.5">
-                          {suggestedQIds.map((id) => (
-                            <button
-                              key={id}
-                              type="button"
-                              onClick={() => answerQuestion(id)}
-                              className="text-left text-[13px] leading-snug text-amber-400 border border-amber-500/30 bg-amber-500/10 hover:bg-amber-500/20 px-3 py-2 rounded-2xl transition-colors font-medium flex items-start gap-1.5 cursor-pointer"
-                            >
-                              <Sparkles className="w-3 h-3 mt-0.5 shrink-0" />
-                              {ALL_FAQS[id].question}
-                            </button>
-                          ))}
-                        </div>
+                      <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="flex flex-col items-start gap-1.5">
+                        <span className={SMALL_TITLE}>Questions about this page</span>
+                        {suggestedQIds.map((id) => (
+                          <button key={id} type="button" onClick={() => answerQuestion(id)} className={CHIP}>{ALL_FAQS[id].question}</button>
+                        ))}
+                        <button type="button" onClick={shuffleQuestions} className={`min-h-9 px-2 text-sm font-semibold text-[#5d5262] rounded-[18px] cursor-pointer hover:bg-[var(--ga-tint)] hover:text-[var(--ga-ink)] ${FOCUS}`}>More</button>
                       </motion.div>
                     )}
-                  </AnimatePresence>
+                  </div>
 
                   {/* Input Area */}
-                  <div className="shrink-0 p-3 md:p-4 bg-slate-900 border-t border-white/10">
-                    <form onSubmit={handleSubmit} data-saathi-skip className="relative flex items-center gap-2">
-                      {suggestedQIds.length === 0 && !isLoading && (
-                        <button
-                          type="button"
-                          onClick={shuffleQuestions}
-                          className="w-11 h-11 shrink-0 flex items-center justify-center text-amber-500 border border-slate-700 rounded-full hover:bg-amber-500/10 transition-colors"
-                          title="Questions about this page"
-                          aria-label="Show questions about this page"
-                        >
-                          <Sparkles className="w-4 h-4" />
-                        </button>
-                      )}
-                      <input
-                        ref={inputRef}
-                        type="text"
-                        value={input}
-                        onChange={(e) => setInput(e.target.value)}
-                        placeholder="Ask about a floor, a wall or a price"
-                        aria-label="Your question"
-                        maxLength={500}
-                        disabled={isLoading}
-                        className="w-full bg-slate-800/50 text-white text-base md:text-sm border border-slate-700 rounded-full py-3 pl-4 pr-12 focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500/50 transition-all placeholder:text-slate-500 disabled:opacity-50"
-                      />
+                  <form onSubmit={handleSubmit} data-saathi-skip className="shrink-0 flex items-center gap-1.5 p-2.5 border-t border-[var(--ga-line)]">
+                    {suggestedQIds.length === 0 && !isLoading && (
                       <button
-                        type="submit"
-                        disabled={!input.trim() || isLoading}
-                        aria-label="Send"
-                        className="absolute right-1.5 p-2.5 bg-amber-600 text-white rounded-full hover:bg-amber-500 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                        type="button"
+                        onClick={() => { atBottom.current = true; shuffleQuestions(); }}
+                        className={`w-11 h-11 shrink-0 flex items-center justify-center rounded-full bg-[var(--ga-tint)] text-[var(--ga-main)] hover:bg-[var(--ga-main)] hover:text-white transition-colors ${FOCUS}`}
+                        title="Questions about this page"
+                        aria-label="Show questions about this page"
                       >
-                        <Send className="w-4 h-4" />
+                        <Sparkles className="w-[18px] h-[18px]" />
                       </button>
-                    </form>
-                  </div>
+                    )}
+                    <input
+                      ref={inputRef}
+                      type="text"
+                      value={input}
+                      onChange={(e) => setInput(e.target.value)}
+                      placeholder="Ask about a floor, a wall or a price"
+                      aria-label="Your question"
+                      maxLength={500}
+                      disabled={isLoading}
+                      className="flex-1 min-w-0 h-11 rounded-full border-[1.5px] border-[#d9cfd9] bg-white px-4 text-base text-[var(--ga-ink)] placeholder:text-[var(--ga-muted)] focus:outline-none focus:border-[var(--ga-main)] focus:ring-2 focus:ring-[var(--ga-main)]/25 disabled:opacity-60"
+                    />
+                    <button
+                      type="submit"
+                      disabled={!input.trim() || isLoading}
+                      aria-label="Send"
+                      className={`w-11 h-11 shrink-0 flex items-center justify-center rounded-full bg-[var(--ga-main)] text-white transition hover:brightness-110 disabled:opacity-45 disabled:cursor-not-allowed ${FOCUS}`}
+                    >
+                      <Send className="w-[18px] h-[18px]" />
+                    </button>
+                  </form>
                 </>
               ) : (
-                <div className="flex-1 overflow-y-auto min-h-0 scrollbar-hide overscroll-contain bg-slate-950 p-4" data-lenis-prevent="true" data-saathi-skip>
+                <div className="flex-1 overflow-y-auto min-h-0 overscroll-contain p-4 [scrollbar-width:thin]" data-lenis-prevent="true" data-saathi-skip>
                   <VisualQuizFunnel onQuizComplete={handleQuizComplete} />
                 </div>
               )}
