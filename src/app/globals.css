@@ -22,18 +22,48 @@ body.fullscreen-viewer-open .goals-ai-widget-container {
   display: none !important;
 }
 
-/* Category Capsule Visibility Logic (Mobile Only) */
+/* Bottom right corner: the WhatsApp button, the round chat button and the 3D robot (.golu-on).
+   The category capsule on the home page covers the bottom on screens up to 960px. While it is there,
+   WhatsApp rises on its own side to just above it, and the robot moves to the left (src/components/golu/settings.ts). */
 .whatsapp-float-container,
 .goals-ai-widget-container {
+  --above-capsule: 110px; /* from the bottom of the screen: the capsule and a small gap */
   transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1);
 }
 
-@media (max-width: 768px) {
-  body.category-capsule-visible .whatsapp-float-container {
-    transform: translate(calc(-100vw + 96px), -8px); /* Slide to left edge and slightly up */
+@media (min-width: 640px) {
+  .whatsapp-float-container,
+  .goals-ai-widget-container {
+    --above-capsule: 127px;
   }
-  body.category-capsule-visible .goals-ai-widget-container {
-    transform: translateY(-86px); /* Slide up higher above capsule */
+}
+
+@media (max-width: 767px) {
+  /* WhatsApp stands at 92px to leave room for the round chat button. The robot needs no room there, so it goes down to 20px */
+  .golu-on .whatsapp-float-container {
+    transform: translateY(72px);
+  }
+  /* not while the chat window is open: it lives in the same container and would leave the screen */
+  body.category-capsule-visible .whatsapp-float-container,
+  body.category-capsule-visible .goals-ai-widget-container:not(:has([role='dialog'])) {
+    transform: translateY(calc(16px - var(--above-capsule)));
+  }
+  .golu-on body.category-capsule-visible .whatsapp-float-container {
+    transform: translateY(calc(92px - var(--above-capsule)));
+  }
+}
+
+@media (min-width: 768px) and (max-width: 960px) {
+  body.category-capsule-visible .whatsapp-float-container,
+  body.category-capsule-visible .goals-ai-widget-container:not(:has([role='dialog'])) {
+    transform: translateY(calc(24px - var(--above-capsule)));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .whatsapp-float-container,
+  .goals-ai-widget-container {
+    transition: none;
   }
 }
 

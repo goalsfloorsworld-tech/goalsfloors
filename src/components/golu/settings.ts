@@ -85,6 +85,8 @@ export function goluSettings({ navigate }: { navigate: (url: string) => void }) 
     navigate,
     sameSite: OUR_SITE,
     above: '.whatsapp-float-container', // its resting corner is right above the WhatsApp button
+    // the category capsule on the home page: while it is there, the robot sits on the left, just above it
+    bar: { box: '[data-category-capsule]', on: 'body.category-capsule-visible', max: 960 },
     siteChat: {
       open: (question?: string) => send('open', question ? { question } : {}),
       close: () => send('close'),

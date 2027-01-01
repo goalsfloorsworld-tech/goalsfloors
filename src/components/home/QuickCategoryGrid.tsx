@@ -109,6 +109,7 @@ export default function QuickCategoryGrid() {
 
       {/* Sticky Mini Category Capsule (Appears at the bottom like Instagram) */}
       <div
+        data-category-capsule
         className={`fixed bottom-4 sm:bottom-6 left-1/2 -translate-x-1/2 w-[95%] sm:w-auto max-w-[780px] z-50 bg-black/40 dark:bg-black/40 backdrop-blur-md shadow-[0_8px_32px_rgba(0,0,0,0.12)] border border-gray-600/30 dark:border-white/10 rounded-full transition-all duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] overflow-hidden ${
           isSticky ? "translate-y-0 opacity-100 scale-100" : "translate-y-16 opacity-0 scale-90 pointer-events-none"
         }`}
