@@ -63,9 +63,12 @@ const offer = (id: string): Offer => ({
   more: () => pageQuestions(1, [id]),
 });
 
-/** A few questions of the page that is open now. */
-const pageQuestions = (count = 6, skip: string[] = []) =>
-  pickQuestions(questionsFor(location.pathname), count, [...answered, ...skip]).map(offer);
+/** Questions of the page that is open now, the useful ones first. Answered ones come back only when no other is left. */
+const pageQuestions = (count = 99, skip: string[] = []) => {
+  const own = questionsFor(location.pathname);
+  const fresh = pickQuestions(own, count, [...answered, ...skip]);
+  return (fresh.length ? fresh : pickQuestions(own, count, skip)).map(offer);
+};
 
 export function goluSettings({ navigate }: { navigate: (url: string) => void }) {
   const quiz = { text: 'Take the 1-minute quiz', run: () => send('open', { quiz: true }) };
@@ -84,6 +87,7 @@ export function goluSettings({ navigate }: { navigate: (url: string) => void }) 
     antialias: false, // true gives smoother edges
     navigate,
     sameSite: OUR_SITE,
+    enter: 'right', // slides in from here once its 3D is ready: right, left, bottom or none
     above: '.whatsapp-float-container', // its resting corner is right above the WhatsApp button
     // the category capsule on the home page: while it is there, the robot sits on the left, just above it
     bar: { box: '[data-category-capsule]', on: 'body.category-capsule-visible', max: 960 },
@@ -93,7 +97,7 @@ export function goluSettings({ navigate }: { navigate: (url: string) => void }) 
       seat: SEAT, // while the chat is open the robot sits in its header
       size: 1.9, // how big it is there, next to the seat
     },
-    questions: { list: () => pageQuestions(), first: 22, every: 60, most: 5 }, // offers a question of this page now and then
+    questions: { list: () => pageQuestions(), first: 10, every: 30 }, // asks this page's own questions: seconds after the page opens, then seconds between two
     site: { name: 'Goals Floors' },
 
     rules: [

@@ -642,7 +642,8 @@ export default function GoalsAIWidget() {
 
       <AnimatePresence>
         {!isOpen && (
-          <div className="relative flex items-center justify-center group">
+          // on phones it stands above the WhatsApp button
+          <div className="relative flex items-center justify-center group mb-[74px] md:mb-0">
 
             {/* Proactive Tooltip Loop */}
             <div

@@ -22,7 +22,8 @@ body.fullscreen-viewer-open .goals-ai-widget-container {
   display: none !important;
 }
 
-/* Bottom right corner: the WhatsApp button, the round chat button and the 3D robot (.golu-on).
+/* Bottom right corner: the WhatsApp button, the round chat button and the 3D robot.
+   On phones WhatsApp is the lowest from the start, and the chat button, later the robot, is above it.
    The category capsule on the home page covers the bottom on screens up to 960px. While it is there,
    WhatsApp rises on its own side to just above it, and the robot moves to the left (src/components/golu/settings.ts). */
 .whatsapp-float-container,
@@ -39,17 +40,10 @@ body.fullscreen-viewer-open .goals-ai-widget-container {
 }
 
 @media (max-width: 767px) {
-  /* WhatsApp stands at 92px to leave room for the round chat button. The robot needs no room there, so it goes down to 20px */
-  .golu-on .whatsapp-float-container {
-    transform: translateY(72px);
-  }
   /* not while the chat window is open: it lives in the same container and would leave the screen */
   body.category-capsule-visible .whatsapp-float-container,
   body.category-capsule-visible .goals-ai-widget-container:not(:has([role='dialog'])) {
-    transform: translateY(calc(16px - var(--above-capsule)));
-  }
-  .golu-on body.category-capsule-visible .whatsapp-float-container {
-    transform: translateY(calc(92px - var(--above-capsule)));
+    transform: translateY(calc(20px - var(--above-capsule)));
   }
 }
 

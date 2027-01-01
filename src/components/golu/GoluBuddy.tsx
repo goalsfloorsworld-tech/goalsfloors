@@ -9,8 +9,9 @@ import { goluSettings } from "./settings";
  * goals-ai, the 3D robot. To remove it completely, delete <GoluBuddy /> from FloatingWidgets.tsx.
  *
  * While the robot is on screen it takes the place of the round chat button. Pressing it opens the site's own
- * chat (GoalsAIWidget), and the robot then sits in that window's header. It appears only once its 3D is ready,
- * which happens in the background. Until then, or if 3D is not available, the round button simply stays.
+ * chat (GoalsAIWidget), and the robot then sits in that window's header. Its 3D gets ready in the background. Then it
+ * slides in from the right (`enter` in settings.ts) while the round button fades out. If 3D is not available, the
+ * round button simply stays.
  */
 
 interface Buddy {
@@ -25,8 +26,14 @@ declare global {
   }
 }
 
-const SCRIPT = "/golu/golu.js?v=8"; // raise the number whenever public/golu/golu.js changes
+const SCRIPT = "/golu/golu.js?v=9"; // raise the number whenever public/golu/golu.js changes
 const ROUND_BUTTON = ".goals-ai-widget-container > .group";
+
+// the button fades while the robot is on its way, and is then really gone. A browser that can't wait hides it at once
+const STYLE = `
+${ROUND_BUTTON}{transition:opacity .3s,transform .3s,display .3s allow-discrete}
+.golu-on ${ROUND_BUTTON}{display:none;opacity:0;transform:scale(.7);pointer-events:none}
+@media (prefers-reduced-motion:reduce){${ROUND_BUTTON}{transition:none}}`;
 
 let loading: Promise<void> | null = null;
 const load = () =>
@@ -93,5 +100,5 @@ export default function GoluBuddy() {
     };
   }, [hidden, router]);
 
-  return <style>{`.golu-on ${ROUND_BUTTON}{display:none}`}</style>;
+  return <style>{STYLE}</style>;
 }
